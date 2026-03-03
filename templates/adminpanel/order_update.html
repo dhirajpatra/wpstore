@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h5 class="fw-bold mb-1">Update Order #{{ order.pk }}</h5>
+    <p class="text-muted mb-4">{{ order.user.email }} — {{ order.domain_name }}</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="card p-4 mb-4">
+        <h6 class="fw-bold mb-3">Status</h6>
+        <div class="row">
+          {% for field in form %}
+          {% if field.name == 'status' or field.name == 'status_note' %}
+          <div class="col-12 mb-3">
+            <label class="form-label fw-semibold">{{ field.label }}</label>
+            {{ field }}
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      <div class="card p-4 mb-4">
+        <h6 class="fw-bold mb-3">Site Credentials (fill when completed)</h6>
+        <div class="row">
+          {% for field in form %}
+          {% if field.name != 'status' and field.name != 'status_note' %}
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">{{ field.label }}</label>
+            {{ field }}
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      <div class="card p-4 mb-4">
+        <h6 class="fw-bold mb-3">Add Note</h6>
+        <textarea name="note" class="form-control" rows="2" placeholder="Optional internal note..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-accent btn-lg">Save Changes & Notify User</button>
+      <a href="/orders/admin-panel/orders/" class="btn btn-outline-secondary ms-2">Back to Orders</a>
+    </form>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6 class="fw-bold mb-3">Order Notes</h6>
+      {% for note in notes %}
+      <div class="border-bottom pb-2 mb-2">
+        <p class="mb-0 small">{{ note.note }}</p>
+        <div class="text-muted" style="font-size:0.75rem">{{ note.created_by.username }} — {{ note.created_at|date:"d M, H:i" }}</div>
+      </div>
+      {% empty %}
+      <p class="text-muted small">No notes yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base/base.html" %}
+{% block title %}WPStore — Launch Your WooCommerce Store Today{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="bg-dark text-white py-5">
+    <div class="container py-4 text-center">
+        <h1 class="display-4 fw-bold mb-3">Your Online Store, Ready in 24 Hours</h1>
+        <p class="lead mb-4 text-muted">Choose a template, pick your domain, and we'll set up your WooCommerce store on Hostinger — fully configured and ready to sell.</p>
+        <a href="{% url 'subscriptions:plans' %}" class="btn btn-primary btn-lg me-2">See Pricing</a>
+        <a href="{% url 'catalog:categories' %}" class="btn btn-outline-light btn-lg">Browse Templates</a>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">How It Works</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <div class="fs-1 text-primary mb-3"><i class="fa fa-credit-card"></i></div>
+                    <h5>1. Subscribe</h5>
+                    <p class="text-muted">Choose a plan that fits your needs.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <div class="fs-1 text-success mb-3"><i class="fa fa-th-large"></i></div>
+                    <h5>2. Pick a Template</h5>
+                    <p class="text-muted">Browse templates by niche and select your design.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <div class="fs-1 text-warning mb-3"><i class="fa fa-globe"></i></div>
+                    <h5>3. Enter Your Domain</h5>
+                    <p class="text-muted">Tell us your domain name and any preferences.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <div class="fs-1 text-danger mb-3"><i class="fa fa-rocket"></i></div>
+                    <h5>4. Go Live!</h5>
+                    <p class="text-muted">We set everything up and email you the credentials.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Templates -->
+{% if featured_templates %}
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">Popular Templates</h2>
+        <div class="row g-4">
+            {% for template in featured_templates %}
+            <div class="col-md-4">
+                <div class="card card-hover h-100 shadow-sm">
+                    {% if template.thumbnail %}
+                        <img src="{{ template.thumbnail.url }}" class="card-img-top" style="height:200px;object-fit:cover" alt="{{ template.name }}">
+                    {% else %}
+                        <div class="bg-secondary d-flex align-items-center justify-content-center" style="height:200px">
+                            <i class="fa fa-image fa-3x text-white"></i>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">{{ template.category.name }}</span>
+                        <h5 class="card-title">{{ template.name }}</h5>
+                        <p class="card-text text-muted small">{{ template.description|truncatechars:80 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent d-flex gap-2">
+                        {% if template.preview_url %}
+                            <a href="{{ template.preview_url }}" target="_blank" class="btn btn-outline-secondary btn-sm">Preview</a>
+                        {% endif %}
+                        <a href="{% url 'catalog:template_detail' template.slug %}" class="btn btn-primary btn-sm">Use This</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'catalog:categories' %}" class="btn btn-outline-primary">View All Templates</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA -->
+<section class="py-5 bg-primary text-white text-center">
+    <div class="container">
+        <h2 class="fw-bold">Ready to launch your store?</h2>
+        <p class="mb-4">Get started in minutes. No technical skills needed.</p>
+        <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg">Create Free Account</a>
+    </div>
+</section>
+{% endblock %}

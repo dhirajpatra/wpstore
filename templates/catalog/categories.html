@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="fw-bold mb-2 text-center">Choose Your Store Category</h2>
+<p class="text-center text-muted mb-5">Select a category to browse WooCommerce templates</p>
+<div class="row g-4">
+  {% for cat in categories %}
+  <div class="col-md-3 col-6">
+    <a href="/catalog/categories/{{ cat.slug }}/" class="text-decoration-none">
+      <div class="card p-4 text-center h-100">
+        <div class="fs-1 mb-2">{{ cat.icon }}</div>
+        <h6 class="fw-bold mb-1">{{ cat.name }}</h6>
+        <p class="text-muted small mb-1">{{ cat.description|truncatewords:8 }}</p>
+        <div class="text-primary small">{{ cat.templates.count }} templates</div>
+      </div>
+    </a>
+  </div>
+  {% empty %}
+  <div class="col-12 text-center text-muted">No categories yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

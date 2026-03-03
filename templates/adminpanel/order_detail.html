@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-4">
+  <h4 class="fw-bold">Order #{{ order.pk }} — {{ order.domain_name }}</h4>
+  <span class="badge bg-{{ order.get_status_badge_class }} fs-6">{{ order.get_status_display }}</span>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-6">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold text-muted mb-3">CLIENT INFO</h6>
+      <p class="mb-1"><strong>Name:</strong> {{ order.user.get_full_name }}</p>
+      <p class="mb-1"><strong>Email:</strong> {{ order.user.email }}</p>
+      <p class="mb-1"><strong>Phone:</strong> {{ order.user.phone|default:"—" }}</p>
+      <p class="mb-1"><strong>Domain:</strong> {{ order.domain_name }}</p>
+      <p class="mb-1"><strong>Registrar:</strong> {{ order.domain_registrar|default:"—" }}</p>
+      <p class="mb-1"><strong>Template:</strong> {{ order.template.name }}</p>
+      <p class="mb-0"><strong>Admin Email:</strong> {{ order.admin_email }}</p>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3 h-100">
+      <h6 class="fw-bold text-muted mb-3">CLIENT NOTES</h6>
+      <p>{{ order.notes_from_client|default:"No additional notes." }}</p>
+      <hr>
+      <h6 class="fw-bold text-muted mb-2">DOMAIN NOTES</h6>
+      <p>{{ order.domain_notes|default:"—" }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="card p-4">
+      <h6 class="fw-bold mb-3">Update Status</h6>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="update_status">
+        {% for field in status_form %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{{ field.label }}</label>
+          {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-outline-primary w-100">Update Status & Notify Client</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card p-4">
+      <h6 class="fw-bold mb-3">Delivery Details <small class="text-muted">(fill when done — auto-emails client)</small></h6>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save_delivery">
+        <div class="row">
+          {% for field in delivery_form %}
+          <div class="{% if field.name == 'admin_remarks' %}col-12{% else %}col-md-6{% endif %} mb-3">
+            <label class="form-label fw-semibold small">{{ field.label }}</label>
+            {{ field }}
+          </div>
+          {% endfor %}
+        </div>
+        <button type="submit" class="btn btn-accent w-100">
+          <i class="bi bi-send me-2"></i>Save & Send Welcome Email to Client
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="mt-3">
+  <a href="/admin-panel/orders/" class="btn btn-outline-secondary">← All Orders</a>
+</div>
+{% endblock %}

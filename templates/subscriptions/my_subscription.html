@@ -1,0 +1,27 @@
+{% extends "base/base.html" %}
+{% block title %}My Subscription{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h3 class="mb-4">My Subscriptions</h3>
+    {% for sub in subscriptions %}
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-1">{{ sub.plan.name }}</h5>
+                <small class="text-muted">
+                    ₹{{ sub.amount_paid }} &bull; {{ sub.plan.get_billing_cycle_display }}
+                    {% if sub.expires_at %}&bull; Expires {{ sub.expires_at|date:"d M Y" }}{% endif %}
+                </small>
+            </div>
+            <span class="badge bg-{% if sub.status == 'active' %}success{% elif sub.status == 'pending' %}warning{% else %}secondary{% endif %} fs-6">
+                {{ sub.get_status_display }}
+            </span>
+        </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-light text-center">
+        No subscriptions yet. <a href="{% url 'subscriptions:plans' %}">View Plans</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

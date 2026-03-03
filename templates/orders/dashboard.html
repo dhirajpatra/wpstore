@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-md-8">
+    <h3 class="fw-bold">Welcome, {{ user.get_full_name|default:user.username }} 👋</h3>
+    <p class="text-muted">Manage your WooCommerce stores.</p>
+  </div>
+  <div class="col-md-4 text-end">
+    <a href="/orders/new/" class="btn btn-accent">+ New Store</a>
+  </div>
+</div>
+
+{% if not subscription %}
+<div class="alert alert-warning">
+  <i class="bi bi-exclamation-triangle me-2"></i>
+  You need an active subscription to launch a store. <a href="/subscriptions/" class="fw-bold">View Plans →</a>
+</div>
+{% else %}
+<div class="alert alert-success alert-dismissible fade show">
+  <i class="bi bi-check-circle me-2"></i>
+  Active plan: <strong>{{ subscription.plan.name }}</strong>
+  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-header bg-white fw-bold py-3">My Orders</div>
+  <div class="card-body p-0">
+    {% if orders %}
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr><th>#</th><th>Domain</th><th>Template</th><th>Status</th><th>Created</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>{{ order.pk }}</td>
+          <td><strong>{{ order.domain_name }}</strong></td>
+          <td>{{ order.template.name }}</td>
+          <td><span class="badge bg-{{ order.get_status_badge_class }}">{{ order.get_status_display }}</span></td>
+          <td>{{ order.created_at|date:"d M Y" }}</td>
+          <td><a href="/orders/{{ order.pk }}/" class="btn btn-sm btn-outline-primary">View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="p-5 text-center text-muted">
+      <div class="fs-1">🛒</div>
+      <p class="mt-2">No orders yet. <a href="/orders/new/">Start your first store →</a></p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

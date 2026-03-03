@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><body style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:20px;">
+<h2>New Order Received — #{{ order.pk }}</h2>
+<table style="width:100%;border-collapse:collapse;">
+  <tr><td style="padding:8px;border:1px solid #eee;"><strong>Client</strong></td><td style="padding:8px;border:1px solid #eee;">{{ order.user.get_full_name }} ({{ order.user.email }})</td></tr>
+  <tr><td style="padding:8px;border:1px solid #eee;"><strong>Domain</strong></td><td style="padding:8px;border:1px solid #eee;">{{ order.domain_name }}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #eee;"><strong>Template</strong></td><td style="padding:8px;border:1px solid #eee;">{{ order.template.name }}</td></tr>
+  <tr><td style="padding:8px;border:1px solid #eee;"><strong>Admin Email</strong></td><td style="padding:8px;border:1px solid #eee;">{{ order.admin_email }}</td></tr>
+  {% if order.notes_from_client %}<tr><td style="padding:8px;border:1px solid #eee;"><strong>Client Notes</strong></td><td style="padding:8px;border:1px solid #eee;">{{ order.notes_from_client }}</td></tr>{% endif %}
+</table>
+<p><a href="{{ site_url }}/admin-panel/orders/{{ order.pk }}/" style="background:#5c6bc0;color:#fff;padding:10px 20px;border-radius:4px;text-decoration:none;">View & Update Order</a></p>
+</body></html>

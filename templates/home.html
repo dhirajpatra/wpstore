@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Launch Your WooCommerce Store{% endblock %}
+{% block content %}
+<div class="row justify-content-center text-center py-5">
+  <div class="col-lg-8">
+    <h1 class="display-4 fw-bold mb-3">Launch Your WooCommerce Store</h1>
+    <p class="lead text-muted mb-4">Pick a template, choose your domain, and we'll handle the rest. Professional WooCommerce stores — ready to sell in 24-48 hours.</p>
+    <a href="/orders/new/" class="btn btn-accent btn-lg px-5 me-2">Get Started</a>
+    <a href="/subscriptions/" class="btn btn-outline-secondary btn-lg px-5">See Pricing</a>
+  </div>
+</div>
+
+<div class="row g-4 my-2 justify-content-center">
+  <div class="col-12 text-center mb-2"><h4 class="fw-bold">How It Works</h4></div>
+  {% for step in steps %}
+  <div class="col-md-3 text-center">
+    <div class="card p-4 h-100">
+      <div class="fs-1 mb-2">{{ step.icon }}</div>
+      <h6 class="fw-bold">{{ step.title }}</h6>
+      <p class="text-muted small">{{ step.desc }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% if categories %}
+<div class="row mt-5">
+  <div class="col-12 mb-3"><h4 class="fw-bold">Browse by Category</h4></div>
+  {% for cat in categories %}
+  <div class="col-md-3 col-6 mb-3">
+    <a href="/orders/new/category/{{ cat.slug }}/" class="text-decoration-none">
+      <div class="card p-3 text-center">
+        <div class="fs-2">{{ cat.icon }}</div>
+        <div class="fw-semibold mt-1 small">{{ cat.name }}</div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

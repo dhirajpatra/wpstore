@@ -1,0 +1,24 @@
+{% extends "base/base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h3 class="mb-4">Notifications</h3>
+    {% for notif in notifications %}
+    <div class="card mb-2 shadow-sm border-0 {% if not notif.is_read %}border-start border-primary border-3{% endif %}">
+        <div class="card-body py-3">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <strong>{{ notif.title }}</strong>
+                    <div class="text-muted">{{ notif.message }}</div>
+                </div>
+                <small class="text-muted ms-3 text-nowrap">{{ notif.created_at|timesince }} ago</small>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="text-center text-muted py-5">
+        <i class="fa fa-bell-slash fa-3x mb-3 d-block"></i>No notifications yet.
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

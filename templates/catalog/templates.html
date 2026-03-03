@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/catalog/categories/">Categories</a></li>
+    <li class="breadcrumb-item active">{{ category.name }}</li>
+  </ol>
+</nav>
+<h3 class="fw-bold mb-4">{{ category.name }} Templates</h3>
+<div class="row g-4">
+  {% for tpl in templates %}
+  <div class="col-md-4">
+    <div class="card h-100">
+      {% if tpl.preview_image %}
+      <img src="{{ tpl.preview_image.url }}" class="card-img-top" style="height:200px;object-fit:cover;" alt="{{ tpl.name }}">
+      {% else %}
+      <div class="bg-secondary" style="height:200px;"></div>
+      {% endif %}
+      <div class="card-body">
+        <h6 class="fw-bold">{{ tpl.name }}</h6>
+        <p class="text-muted small">{{ tpl.description|truncatewords:15 }}</p>
+        {% if tpl.preview_url %}
+        <a href="{{ tpl.preview_url }}" target="_blank" class="btn btn-outline-secondary btn-sm me-2">Preview</a>
+        {% endif %}
+        <a href="/orders/create/{{ tpl.slug }}/" class="btn btn-accent btn-sm">Select This Template</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12 text-center text-muted">No templates in this category yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

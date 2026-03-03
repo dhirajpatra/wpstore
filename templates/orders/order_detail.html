@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="fw-bold">Order #{{ order.pk }}</h4>
+      <span class="badge bg-{{ order.get_status_badge_class }} fs-6">{{ order.get_status_display }}</span>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="card p-3">
+          <h6 class="fw-bold text-muted mb-3">ORDER SUMMARY</h6>
+          <p class="mb-1"><strong>Domain:</strong> {{ order.domain_name }}</p>
+          <p class="mb-1"><strong>Template:</strong> {{ order.template.name }}</p>
+          <p class="mb-1"><strong>Site Title:</strong> {{ order.site_title|default:"—" }}</p>
+          <p class="mb-0"><strong>Placed:</strong> {{ order.created_at|date:"d M Y, H:i" }}</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-3">
+          <h6 class="fw-bold text-muted mb-3">STATUS</h6>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><span class="badge bg-success">✓</span> Order Placed — {{ order.created_at|date:"d M" }}</li>
+            {% if order.status != 'pending' %}
+            <li class="mb-2"><span class="badge bg-info">✓</span> Setup In Progress</li>
+            {% endif %}
+            {% if order.status == 'completed' %}
+            <li class="mb-2"><span class="badge bg-success">✓</span> Completed — {{ order.completed_at|date:"d M" }}</li>
+            {% endif %}
+          </ul>
+          {% if order.status_notes %}
+          <div class="alert alert-light small mt-2 mb-0">{{ order.status_notes }}</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if delivery %}
+    <div class="card p-4 mb-3">
+      <h6 class="fw-bold text-success mb-3"><i class="bi bi-check-circle me-2"></i>Your Site is Live!</h6>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <p class="text-muted small mb-1">SITE URL</p>
+          <a href="{{ delivery.site_url }}" target="_blank" class="fw-bold">{{ delivery.site_url }}</a>
+        </div>
+        <div class="col-md-6">
+          <p class="text-muted small mb-1">WP ADMIN</p>
+          <a href="{{ delivery.wp_admin_url }}" target="_blank">{{ delivery.wp_admin_url }}</a>
+        </div>
+        <div class="col-md-6">
+          <p class="text-muted small mb-1">USERNAME</p>
+          <code>{{ delivery.wp_admin_username }}</code>
+        </div>
+        <div class="col-md-6">
+          <p class="text-muted small mb-1">PASSWORD</p>
+          <code>{{ delivery.wp_admin_password }}</code>
+        </div>
+        {% if delivery.email_address %}
+        <div class="col-md-6">
+          <p class="text-muted small mb-1">EMAIL</p>
+          <code>{{ delivery.email_address }}</code>
+        </div>
+        <div class="col-md-6">
+          <p class="text-muted small mb-1">EMAIL PASSWORD</p>
+          <code>{{ delivery.email_password }}</code>
+        </div>
+        {% endif %}
+        {% if delivery.admin_remarks %}
+        <div class="col-12">
+          <p class="text-muted small mb-1">NOTES FROM ADMIN</p>
+          <p>{{ delivery.admin_remarks }}</p>
+        </div>
+        {% endif %}
+      </div>
+      <p class="text-danger small mt-3 mb-0"><i class="bi bi-exclamation-triangle me-1"></i>Please change your passwords after first login.</p>
+    </div>
+    {% else %}
+    <div class="card p-4 text-center mb-3">
+      <div class="fs-1">⏳</div>
+      <h6 class="fw-bold mt-2">Your site is being set up</h6>
+      <p class="text-muted">Our team is working on it. You'll receive an email with login credentials within 24–48 hours.</p>
+    </div>
+    {% endif %}
+
+    <a href="/orders/dashboard/" class="btn btn-outline-secondary">← Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

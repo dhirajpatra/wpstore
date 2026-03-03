@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center mb-4">
+  <div class="d-flex justify-content-center gap-3 mb-4">
+    <span class="badge bg-success rounded-pill fs-6 px-4 py-2">✓ Category</span>
+    <span class="text-muted align-self-center">→</span>
+    <span class="badge bg-success rounded-pill fs-6 px-4 py-2">✓ Template</span>
+    <span class="text-muted align-self-center">→</span>
+    <span class="badge bg-primary rounded-pill fs-6 px-4 py-2">3 Details</span>
+  </div>
+</div>
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <!-- Selected Template Preview -->
+    <div class="card p-3 mb-4 d-flex flex-row align-items-center gap-3">
+      {% if template.thumbnail %}
+      <img src="{{ template.thumbnail.url }}" width="80" height="60" style="object-fit:cover;border-radius:8px;">
+      {% endif %}
+      <div>
+        <div class="fw-bold">{{ template.name }}</div>
+        <div class="text-muted small">{{ template.category.name }}</div>
+      </div>
+      <a href="/orders/new/category/{{ template.category.slug }}/" class="btn btn-outline-secondary btn-sm ms-auto">Change</a>
+    </div>
+
+    <div class="card p-4">
+      <h5 class="fw-bold mb-4">Store & Domain Details</h5>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-4">
+          <label class="form-label fw-semibold">{{ field.label }}
+            {% if not field.field.required %}<span class="text-muted fw-normal">(optional)</span>{% endif %}
+          </label>
+          {{ field }}
+          {% if field.help_text %}<div class="form-text text-muted">{{ field.help_text }}</div>{% endif %}
+          {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="alert alert-info small">
+          <i class="bi bi-info-circle me-1"></i>
+          We'll set up your WooCommerce store and email you the login credentials within <strong>24–48 hours</strong>.
+        </div>
+        <button type="submit" class="btn btn-accent btn-lg w-100">
+          <i class="bi bi-rocket me-2"></i>Place Order
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

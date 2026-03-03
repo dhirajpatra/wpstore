@@ -1,0 +1,92 @@
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from apps.catalog.models import Category, Template
+from .models import Order, OrderDelivery
+from .forms import NewOrderForm
+
+
+@login_required
+def dashboard_view(request):
+    orders = request.user.orders.all()
+    subscription = request.user.active_subscription
+    return render(request, 'orders/dashboard.html', {
+        'orders': orders,
+        'subscription': subscription,
+    })
+
+
+@login_required
+def new_order_step1_view(request):
+    """Step 1: Select category."""
+    # Must have active subscription
+    subscription = request.user.active_subscription
+    if not subscription or not subscription.is_valid:
+        messages.warning(request, "Please subscribe to a plan before placing an order.")
+        return redirect('subscriptions:plans')
+
+    categories = Category.objects.filter(is_active=True)
+    return render(request, 'orders/step1_category.html', {'categories': categories})
+
+
+@login_required
+def new_order_step2_view(request, category_slug):
+    """Step 2: Select template within chosen category."""
+    subscription = request.user.active_subscription
+    if not subscription or not subscription.is_valid:
+        return redirect('subscriptions:plans')
+
+    category = get_object_or_404(Category, slug=category_slug, is_active=True)
+    templates = category.templates.filter(is_active=True)
+    return render(request, 'orders/step2_template.html', {
+        'category': category,
+        'templates': templates,
+    })
+
+
+@login_required
+def new_order_step3_view(request, template_slug):
+    """Step 3: Fill in domain + site details and confirm order."""
+    subscription = request.user.active_subscription
+    if not subscription or not subscription.is_valid:
+        return redirect('subscriptions:plans')
+
+    template = get_object_or_404(Template, slug=template_slug, is_active=True)
+
+    if request.method == 'POST':
+        form = NewOrderForm(request.POST)
+        if form.is_valid():
+            order = form.save(commit=False)
+            order.user = request.user
+            order.subscription = subscription
+            order.template = template
+            order.status = 'pending'
+            order.save()
+
+            # Notify admin of new order
+            from apps.notifications.utils import notify_admin_new_order
+            notify_admin_new_order(order)
+
+            messages.success(request, "Your order has been placed! We'll set up your site and email you the details.")
+            return redirect('orders:order_detail', pk=order.pk)
+    else:
+        form = NewOrderForm(initial={
+            'template': template,
+            'admin_email': request.user.email,
+        })
+
+    return render(request, 'orders/step3_details.html', {
+        'template': template,
+        'form': form,
+        'subscription': subscription,
+    })
+
+
+@login_required
+def order_detail_view(request, pk):
+    order = get_object_or_404(Order, pk=pk, user=request.user)
+    delivery = getattr(order, 'delivery', None)
+    return render(request, 'orders/order_detail.html', {
+        'order': order,
+        'delivery': delivery,
+    })

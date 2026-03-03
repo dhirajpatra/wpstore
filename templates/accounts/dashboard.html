@@ -1,0 +1,60 @@
+{% extends "base/base.html" %}
+{% block title %}Dashboard — WPStore{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center p-4">
+                    <div class="fs-1 text-primary mb-2"><i class="fa fa-user-circle"></i></div>
+                    <h5>{{ user.get_full_name|default:user.username }}</h5>
+                    <p class="text-muted small mb-3">{{ user.email }}</p>
+                    {% if subscription and subscription.is_valid %}
+                        <span class="badge bg-success fs-6">{{ subscription.plan.name }}</span>
+                        <p class="text-muted small mt-2">
+                            {% if subscription.plan.billing_cycle != 'lifetime' %}
+                                Expires: {{ subscription.expires_at|date:"d M Y" }}
+                            {% else %}Lifetime Plan{% endif %}
+                        </p>
+                    {% else %}
+                        <span class="badge bg-warning">No Active Plan</span>
+                        <div class="mt-2">
+                            <a href="{% url 'subscriptions:plans' %}" class="btn btn-sm btn-primary">Subscribe Now</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Recent Orders</h4>
+                {% if subscription and subscription.is_valid %}
+                    <a href="{% url 'orders:new_order' %}" class="btn btn-primary btn-sm">+ New Order</a>
+                {% endif %}
+            </div>
+            {% if orders %}
+                {% for order in orders %}
+                <div class="card mb-3 shadow-sm border-0">
+                    <div class="card-body d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ order.domain_name }}</strong>
+                            <div class="text-muted small">{{ order.template.name }} &bull; {{ order.created_at|date:"d M Y" }}</div>
+                        </div>
+                        <div class="d-flex gap-2 align-items-center">
+                            <span class="badge bg-{{ order.get_status_badge_class }}">{{ order.get_status_display }}</span>
+                            <a href="{% url 'orders:order_detail' order.pk %}" class="btn btn-outline-secondary btn-sm">View</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                <a href="{% url 'orders:dashboard' %}" class="btn btn-link p-0">View all orders</a>
+            {% else %}
+                <div class="alert alert-light text-center">
+                    <i class="fa fa-shopping-cart fa-2x text-muted mb-2 d-block"></i>
+                    No orders yet. <a href="{% url 'subscriptions:plans' %}">Subscribe and create your first store!</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

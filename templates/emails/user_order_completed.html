@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><body style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:20px;">
+<div style="background:#5c6bc0;color:#fff;padding:20px;border-radius:8px 8px 0 0;">
+  <h2>🎉 Your WooCommerce Store is Live!</h2>
+</div>
+<div style="background:#fff;padding:24px;border:1px solid #e0e0e0;border-radius:0 0 8px 8px;">
+  <p>Hi {{ order.user.get_full_name }},</p>
+  <p>Your WooCommerce store for <strong>{{ order.domain_name }}</strong> is live and ready!</p>
+  {% if delivery %}
+  <table style="width:100%;border-collapse:collapse;margin:20px 0;">
+    <tr style="background:#f5f5f5;"><td colspan="2" style="padding:10px;font-weight:bold;">🌐 Site Details</td></tr>
+    <tr><td style="padding:8px;border:1px solid #eee;"><strong>Site URL</strong></td><td style="padding:8px;border:1px solid #eee;"><a href="{{ delivery.site_url }}">{{ delivery.site_url }}</a></td></tr>
+    <tr><td style="padding:8px;border:1px solid #eee;"><strong>WP Admin</strong></td><td style="padding:8px;border:1px solid #eee;"><a href="{{ delivery.wp_admin_url }}">{{ delivery.wp_admin_url }}</a></td></tr>
+    <tr><td style="padding:8px;border:1px solid #eee;"><strong>Username</strong></td><td style="padding:8px;border:1px solid #eee;"><code>{{ delivery.wp_admin_username }}</code></td></tr>
+    <tr><td style="padding:8px;border:1px solid #eee;"><strong>Password</strong></td><td style="padding:8px;border:1px solid #eee;"><code>{{ delivery.wp_admin_password }}</code></td></tr>
+    {% if delivery.email_address %}
+    <tr style="background:#f5f5f5;"><td colspan="2" style="padding:10px;font-weight:bold;">📧 Email Details</td></tr>
+    <tr><td style="padding:8px;border:1px solid #eee;"><strong>Email</strong></td><td style="padding:8px;border:1px solid #eee;"><code>{{ delivery.email_address }}</code></td></tr>
+    <tr><td style="padding:8px;border:1px solid #eee;"><strong>Password</strong></td><td style="padding:8px;border:1px solid #eee;"><code>{{ delivery.email_password }}</code></td></tr>
+    {% endif %}
+    {% if delivery.hostinger_username %}
+    <tr style="background:#f5f5f5;"><td colspan="2" style="padding:10px;font-weight:bold;">🖥️ Hosting Details</td></tr>
+    <tr><td style="padding:8px;border:1px solid #eee;"><strong>Username</strong></td><td style="padding:8px;border:1px solid #eee;"><code>{{ delivery.hostinger_username }}</code></td></tr>
+    <tr><td style="padding:8px;border:1px solid #eee;"><strong>Password</strong></td><td style="padding:8px;border:1px solid #eee;"><code>{{ delivery.hostinger_password }}</code></td></tr>
+    <tr><td style="padding:8px;border:1px solid #eee;"><strong>Panel URL</strong></td><td style="padding:8px;border:1px solid #eee;"><a href="{{ delivery.hostinger_panel_url }}">{{ delivery.hostinger_panel_url }}</a></td></tr>
+    {% endif %}
+    {% if delivery.admin_remarks %}
+    <tr><td style="padding:8px;border:1px solid #eee;" colspan="2"><strong>Notes:</strong> {{ delivery.admin_remarks }}</td></tr>
+    {% endif %}
+  </table>
+  {% endif %}
+  <p style="color:#f44336;"><strong>⚠️ Please change your passwords after first login.</strong></p>
+  <p>If you have any questions, reply to this email.</p>
+  <p>Thanks,<br><strong>WPStore Team</strong></p>
+</div>
+</body></html>

@@ -1,0 +1,164 @@
+[
+  {
+    "model": "subscriptions.plan",
+    "pk": 1,
+    "fields": {
+      "name": "Starter",
+      "slug": "starter",
+      "description": "Perfect to get started with one store.",
+      "price": "999.00",
+      "billing_cycle": "monthly",
+      "features": [
+        "1 WooCommerce Store",
+        "Free SSL",
+        "Email Setup",
+        "Basic Support"
+      ],
+      "max_sites": 1,
+      "is_active": true,
+      "is_featured": false,
+      "order": 1
+    }
+  },
+  {
+    "model": "subscriptions.plan",
+    "pk": 2,
+    "fields": {
+      "name": "Business",
+      "slug": "business",
+      "description": "Scale your business with up to 3 stores.",
+      "price": "2499.00",
+      "billing_cycle": "monthly",
+      "features": [
+        "3 WooCommerce Stores",
+        "Free SSL",
+        "Email Setup",
+        "Priority Support",
+        "Custom Domain"
+      ],
+      "max_sites": 3,
+      "is_active": true,
+      "is_featured": true,
+      "order": 2
+    }
+  },
+  {
+    "model": "subscriptions.plan",
+    "pk": 3,
+    "fields": {
+      "name": "Enterprise",
+      "slug": "enterprise",
+      "description": "Unlimited stores for power users.",
+      "price": "4999.00",
+      "billing_cycle": "monthly",
+      "features": [
+        "Unlimited Stores",
+        "Free SSL",
+        "Email Setup",
+        "Dedicated Support",
+        "Custom Domain",
+        "Monthly Maintenance"
+      ],
+      "max_sites": 99,
+      "is_active": true,
+      "is_featured": false,
+      "order": 3
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+      "name": "Fashion & Clothing",
+      "slug": "fashion",
+      "description": "Apparel, accessories, and fashion stores.",
+      "icon": "\ud83d\udc57",
+      "is_active": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+      "name": "Electronics",
+      "slug": "electronics",
+      "description": "Gadgets, phones, and electronics stores.",
+      "icon": "\ud83d\udcf1",
+      "is_active": true,
+      "order": 2
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 3,
+    "fields": {
+      "name": "Food & Grocery",
+      "slug": "food",
+      "description": "Online grocery and food delivery stores.",
+      "icon": "\ud83d\uded2",
+      "is_active": true,
+      "order": 3
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 4,
+    "fields": {
+      "name": "Beauty & Health",
+      "slug": "beauty",
+      "description": "Cosmetics, wellness and health products.",
+      "icon": "\ud83d\udc84",
+      "is_active": true,
+      "order": 4
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 5,
+    "fields": {
+      "name": "Home & Furniture",
+      "slug": "home",
+      "description": "Furniture, decor and home goods.",
+      "icon": "\ud83c\udfe0",
+      "is_active": true,
+      "order": 5
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 6,
+    "fields": {
+      "name": "Jewellery",
+      "slug": "jewellery",
+      "description": "Gold, silver and fashion jewellery.",
+      "icon": "\ud83d\udc8d",
+      "is_active": true,
+      "order": 6
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 7,
+    "fields": {
+      "name": "Sports & Fitness",
+      "slug": "sports",
+      "description": "Gym equipment, sportswear and more.",
+      "icon": "\ud83c\udfcb\ufe0f",
+      "is_active": true,
+      "order": 7
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 8,
+    "fields": {
+      "name": "Books & Stationery",
+      "slug": "books",
+      "description": "Books, notebooks and office supplies.",
+      "icon": "\ud83d\udcda",
+      "is_active": true,
+      "order": 8
+    }
+  }
+]

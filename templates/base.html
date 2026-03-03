@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WPStore{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% load static %}
+    <style>
+        body { background: #f8f9fa; }
+        .navbar-brand { font-weight: 700; font-size: 1.4rem; }
+        .card-hover:hover { transform: translateY(-3px); transition: .2s; box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+        .order-status-badge { font-size: 0.8rem; }
+        .step-indicator .step {
+            width: 36px; height: 36px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; font-weight: 700;
+        }
+        .step.active { background: #0d6efd; color: white; }
+        .step.done { background: #198754; color: white; }
+        .step.inactive { background: #dee2e6; color: #6c757d; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'catalog:home' %}">
+            <i class="fa-brands fa-wordpress me-1"></i> WPStore
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'subscriptions:plans' %}">Pricing</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'catalog:categories' %}">Templates</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'notifications:list' %}">
+                            <i class="fa fa-bell"></i>
+                            <span class="badge bg-danger" style="display:none" id="notif-badge">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fa fa-user-circle me-1"></i>{{ user.first_name|default:user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{% url 'orders:dashboard' %}"><i class="fa fa-tachometer-alt me-2"></i>Dashboard</a></li>
+                            <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="fa fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="{% url 'subscriptions:my_subscription' %}"><i class="fa fa-credit-card me-2"></i>Subscription</a></li>
+                            {% if user.is_staff %}
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-warning" href="{% url 'adminpanel:dashboard' %}"><i class="fa fa-cog me-2"></i>Admin Panel</a></li>
+                            {% endif %}
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="{% url 'accounts:logout' %}"><i class="fa fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Login</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-primary text-white px-3 ms-1" href="{% url 'accounts:register' %}">Get Started</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+{% if messages %}
+<div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer class="bg-dark text-muted mt-5 py-4">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2024 WPStore. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% if user.is_authenticated %}
+<script>
+function checkNotifications() {
+    fetch('/notifications/unread-count/')
+        .then(r => r.json())
+        .then(data => {
+            const badge = document.getElementById('notif-badge');
+            if (data.count > 0) {
+                badge.textContent = data.count;
+                badge.style.display = 'inline';
+            } else {
+                badge.style.display = 'none';
+            }
+        }).catch(() => {});
+}
+checkNotifications();
+setInterval(checkNotifications, 60000);
+</script>
+{% endif %}
+{% block extra_js %}{% endblock %}
+</body>
+</html>

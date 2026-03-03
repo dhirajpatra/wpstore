@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/catalog/categories/">Templates</a></li>
+        <li class="breadcrumb-item active">Setup Order</li>
+      </ol>
+    </nav>
+    <div class="card mb-4 p-3">
+      <div class="d-flex gap-3 align-items-center">
+        {% if template.preview_image %}
+        <img src="{{ template.preview_image.url }}" width="80" height="60" style="object-fit:cover;border-radius:8px;">
+        {% endif %}
+        <div>
+          <h6 class="fw-bold mb-0">{{ template.name }}</h6>
+          <span class="text-muted small">{{ template.category.name }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="card p-4">
+      <h5 class="fw-bold mb-4">Enter Domain Details</h5>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-4">
+          <label class="form-label fw-semibold">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+          {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="alert alert-info small">
+          <i class="bi bi-info-circle me-1"></i>
+          After placing your order, our team will set up your WooCommerce store and email you the credentials within 24-48 hours.
+        </div>
+        <button type="submit" class="btn btn-accent btn-lg w-100">
+          <i class="bi bi-rocket me-2"></i>Place Order
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
