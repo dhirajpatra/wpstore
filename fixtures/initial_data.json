@@ -74,7 +74,7 @@
       "description": "Apparel, accessories, and fashion stores.",
       "icon": "\ud83d\udc57",
       "is_active": true,
-      "order": 1
+      "sort_order": 1
     }
   },
   {
@@ -86,7 +86,7 @@
       "description": "Gadgets, phones, and electronics stores.",
       "icon": "\ud83d\udcf1",
       "is_active": true,
-      "order": 2
+      "sort_order": 2
     }
   },
   {
@@ -98,7 +98,7 @@
       "description": "Online grocery and food delivery stores.",
       "icon": "\ud83d\uded2",
       "is_active": true,
-      "order": 3
+      "sort_order": 3
     }
   },
   {
@@ -110,7 +110,7 @@
       "description": "Cosmetics, wellness and health products.",
       "icon": "\ud83d\udc84",
       "is_active": true,
-      "order": 4
+      "sort_order": 4
     }
   },
   {
@@ -122,7 +122,7 @@
       "description": "Furniture, decor and home goods.",
       "icon": "\ud83c\udfe0",
       "is_active": true,
-      "order": 5
+      "sort_order": 5
     }
   },
   {
@@ -134,7 +134,7 @@
       "description": "Gold, silver and fashion jewellery.",
       "icon": "\ud83d\udc8d",
       "is_active": true,
-      "order": 6
+      "sort_order": 6
     }
   },
   {
@@ -146,7 +146,7 @@
       "description": "Gym equipment, sportswear and more.",
       "icon": "\ud83c\udfcb\ufe0f",
       "is_active": true,
-      "order": 7
+      "sort_order": 7
     }
   },
   {
@@ -158,7 +158,7 @@
       "description": "Books, notebooks and office supplies.",
       "icon": "\ud83d\udcda",
       "is_active": true,
-      "order": 8
+      "sort_order": 8
     }
   }
 ]
