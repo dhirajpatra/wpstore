@@ -1,6 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.conf import settings
+from django.http import JsonResponse
+import razorpay
 from .models import Plan, Subscription
 
 
@@ -9,67 +12,164 @@ def plans_view(request):
     active_sub = None
     if request.user.is_authenticated:
         active_sub = request.user.active_subscription
-    return render(request, 'subscriptions/plans.html', {
-        'plans': plans,
-        'active_sub': active_sub,
-        'title': 'Choose a Plan',
-    })
+    return render(
+        request,
+        "subscriptions/plans.html",
+        {
+            "plans": plans,
+            "active_sub": active_sub,
+            "title": "Choose a Plan",
+        },
+    )
 
 
 @login_required
 def checkout_view(request, plan_slug):
     plan = get_object_or_404(Plan, slug=plan_slug, is_active=True)
-    if request.method == 'POST':
-        # TODO: Integrate Razorpay payment here
-        # For now, directly activate (replace with payment verification in production)
-        sub = Subscription.objects.create(
+
+    # Check if user already has active subscription
+    if request.user.active_subscription:
+        messages.info(request, "You already have an active subscription.")
+        return redirect("subscriptions:my_subscription")
+
+    # Check if Razorpay is configured
+    if not settings.RAZORPAY_KEY_ID or not settings.RAZORPAY_KEY_SECRET:
+        messages.error(
+            request, "Payment gateway is not configured. Please contact support."
+        )
+        return redirect("subscriptions:plans")
+
+    try:
+        # Create Razorpay client
+        client = razorpay.Client(
+            auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET)
+        )
+
+        # Create subscription in pending state
+        subscription = Subscription.objects.create(
             user=request.user,
             plan=plan,
-            status='active',
-            amount_paid=plan.price,
+            status="pending_payment",
+            amount_paid=0,  # Will be updated after payment
         )
-        messages.success(request, f'Successfully subscribed to {plan.name}!')
-        return redirect('dashboard')
-    return render(request, 'subscriptions/checkout.html', {
-        'plan': plan,
-        'title': f'Checkout: {plan.name}',
-    })
+
+        # Create Razorpay order
+        order_data = {
+            "amount": int(plan.price * 100),  # Amount in paise
+            "currency": "INR",
+            "receipt": f"sub_{subscription.id}",
+            "payment_capture": 1,  # Auto capture
+        }
+        order = client.order.create(data=order_data)
+
+        # Update subscription with order ID
+        subscription.payment_id = order["id"]
+        subscription.save()
+
+        context = {
+            "plan": plan,
+            "subscription": subscription,
+            "razorpay_key": settings.RAZORPAY_KEY_ID,
+            "amount_paise": order_data["amount"],
+            "order_id": order["id"],
+            "title": f"Checkout: {plan.name}",
+        }
+        return render(request, "subscriptions/checkout.html", context)
+
+    except razorpay.errors.BadRequestError as e:
+        # Clean up the pending subscription
+        if "subscription" in locals():
+            subscription.delete()
+        messages.error(
+            request,
+            f"Payment setup failed: {str(e)}. Please try again or contact support.",
+        )
+        return redirect("subscriptions:plans")
+    except Exception as e:
+        # Clean up the pending subscription
+        if "subscription" in locals():
+            subscription.delete()
+        messages.error(request, "An unexpected error occurred. Please try again.")
+        return redirect("subscriptions:plans")
 
 
 @login_required
 def my_subscription_view(request):
     subscriptions = Subscription.objects.filter(user=request.user)
-    return render(request, 'subscriptions/my_subscription.html', {
-        'subscriptions': subscriptions,
-        'title': 'My Subscriptions',
-    })
+    return render(
+        request,
+        "subscriptions/my_subscription.html",
+        {
+            "subscriptions": subscriptions,
+            "title": "My Subscriptions",
+        },
+    )
 
 
 @login_required
 def payment_verify_view(request):
     """
-    Razorpay payment verification webhook/callback.
-    TODO: Implement actual Razorpay signature verification here.
+    Razorpay payment verification callback.
     """
-    if request.method == 'POST':
-        payment_id = request.POST.get('razorpay_payment_id')
-        order_id = request.POST.get('razorpay_order_id')
-        signature = request.POST.get('razorpay_signature')
-        plan_slug = request.POST.get('plan_slug')
+    if request.method == "POST":
+        payment_id = request.POST.get("razorpay_payment_id")
+        order_id = request.POST.get("razorpay_order_id")
+        signature = request.POST.get("razorpay_signature")
+        subscription_id = request.POST.get("subscription_id")
 
-        # TODO: Verify signature with razorpay.utility.verify_payment_signature()
-        # On success, activate subscription:
-        plan = get_object_or_404(Plan, slug=plan_slug)
-        sub = Subscription.objects.create(
-            user=request.user,
-            plan=plan,
-            status='active',
-            payment_id=payment_id,
-            amount_paid=plan.price,
+        # Get the subscription
+        try:
+            subscription = Subscription.objects.get(
+                id=subscription_id, user=request.user
+            )
+        except Subscription.DoesNotExist:
+            return JsonResponse({"status": "error", "message": "Invalid subscription."})
+
+        # Verify payment signature
+        client = razorpay.Client(
+            auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET)
         )
-        from apps.notifications.utils import notify_admin_new_subscription
-        notify_admin_new_subscription(sub)
-        messages.success(request, f'Payment successful! Subscribed to {plan.name}.')
-        return redirect('orders:new_order')
+        params_dict = {
+            "razorpay_order_id": order_id,
+            "razorpay_payment_id": payment_id,
+            "razorpay_signature": signature,
+        }
 
-    return redirect('subscriptions:plans')
+        try:
+            client.utility.verify_payment_signature(params_dict)
+        except razorpay.errors.SignatureVerificationError:
+            return JsonResponse(
+                {"status": "error", "message": "Payment verification failed."}
+            )
+
+        # Payment verified, activate subscription
+        from django.utils import timezone
+        from datetime import timedelta
+
+        subscription.status = "active"
+        subscription.payment_id = payment_id
+        subscription.amount_paid = subscription.plan.price
+
+        # Set expiration date based on billing cycle
+        if subscription.plan.billing_cycle == "monthly":
+            subscription.expires_at = timezone.now() + timedelta(days=30)
+        elif subscription.plan.billing_cycle == "yearly":
+            subscription.expires_at = timezone.now() + timedelta(days=365)
+        # lifetime has no expiration
+
+        subscription.save()
+
+        # Notify admin
+        from apps.notifications.utils import notify_admin_new_subscription
+
+        notify_admin_new_subscription(subscription)
+
+        return JsonResponse(
+            {
+                "status": "success",
+                "message": f"Payment successful! Subscribed to {subscription.plan.name}.",
+                "redirect": "/orders/new/",
+            }
+        )
+
+    return JsonResponse({"status": "error", "message": "Invalid request method."})

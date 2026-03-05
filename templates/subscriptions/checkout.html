@@ -21,13 +21,13 @@
                         <strong class="fs-5">₹{{ plan.price }}</strong>
                     </div>
                     {% if razorpay_key %}
-                        <button id="rzp-btn" class="btn btn-success w-100 btn-lg">
-                            <i class="fa fa-lock me-2"></i>Pay ₹{{ plan.price }} Securely
-                        </button>
+                    <button id="rzp-btn" class="btn btn-success w-100 btn-lg">
+                        <i class="fa fa-lock me-2"></i>Pay ₹{{ plan.price }} Securely
+                    </button>
                     {% else %}
-                        <div class="alert alert-warning">
-                            Payment gateway not configured. Please contact admin.
-                        </div>
+                    <div class="alert alert-warning">
+                        Payment gateway not configured. Please contact admin.
+                    </div>
                     {% endif %}
                 </div>
             </div>
@@ -40,37 +40,39 @@
 {% if razorpay_key %}
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
-var options = {
-    key: "{{ razorpay_key }}",
-    amount: {{ amount_paise }},
+    var options = {
+        key: "{{ razorpay_key }}",
+        amount: {{ amount_paise }},
     currency: "INR",
-    name: "WPStore",
-    description: "{{ plan.name }} Plan",
-    handler: function(response) {
-        fetch('/subscriptions/payment/verify/', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}'},
-            body: JSON.stringify({
-                subscription_id: {{ subscription.id }},
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_order_id: response.razorpay_order_id,
+        name: "WPStore",
+            description: "{{ plan.name }} Plan",
+                order_id: "{{ order_id }}",
+                    handler: function(response) {
+                        fetch('/subscriptions/payment/verify/', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+                            body: JSON.stringify({
+                                subscription_id: {{ subscription.id }},
+                            razorpay_payment_id: response.razorpay_payment_id,
+                            razorpay_order_id: response.razorpay_order_id,
+                            razorpay_signature: response.razorpay_signature,
             })
         }).then(r => r.json()).then(data => {
-            if (data.status === 'success') window.location.href = data.redirect;
-            else alert('Payment verification failed. Please contact support.');
-        });
+                                if (data.status === 'success') window.location.href = data.redirect;
+                                else alert('Payment verification failed. Please contact support.');
+                            });
     },
     prefill: {
         name: "{{ user.get_full_name }}",
-        email: "{{ user.email }}",
-        contact: "{{ user.phone }}"
+            email: "{{ user.email }}",
+                contact: "{{ user.phone }}"
     },
     theme: { color: "#0d6efd" }
 };
-document.getElementById('rzp-btn').onclick = function() {
-    var rzp = new Razorpay(options);
-    rzp.open();
-};
+    document.getElementById('rzp-btn').onclick = function () {
+        var rzp = new Razorpay(options);
+        rzp.open();
+    };
 </script>
 {% endif %}
 {% endblock %}

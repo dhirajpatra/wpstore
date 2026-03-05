@@ -6,7 +6,8 @@
 <section class="bg-dark text-white py-5">
     <div class="container py-4 text-center">
         <h1 class="display-4 fw-bold mb-3">Your Online Store, Ready in 24 Hours</h1>
-        <p class="lead mb-4 text-muted">Choose a template, pick your domain, and we'll set up your WooCommerce store on Hostinger — fully configured and ready to sell.</p>
+        <p class="lead mb-4 text-muted">Choose a template, pick your domain, and we'll set up your WooCommerce store on
+            Hostinger — fully configured and ready to sell.</p>
         <a href="{% url 'subscriptions:plans' %}" class="btn btn-primary btn-lg me-2">See Pricing</a>
         <a href="{% url 'catalog:categories' %}" class="btn btn-outline-light btn-lg">Browse Templates</a>
     </div>
@@ -59,11 +60,12 @@
             <div class="col-md-4">
                 <div class="card card-hover h-100 shadow-sm">
                     {% if template.thumbnail %}
-                        <img src="{{ template.thumbnail.url }}" class="card-img-top" style="height:200px;object-fit:cover" alt="{{ template.name }}">
+                    <img src="{{ template.thumbnail.url }}" class="card-img-top" style="height:200px;object-fit:cover"
+                        alt="{{ template.name }}">
                     {% else %}
-                        <div class="bg-secondary d-flex align-items-center justify-content-center" style="height:200px">
-                            <i class="fa fa-image fa-3x text-white"></i>
-                        </div>
+                    <div class="bg-secondary d-flex align-items-center justify-content-center" style="height:200px">
+                        <i class="fa fa-image fa-3x text-white"></i>
+                    </div>
                     {% endif %}
                     <div class="card-body">
                         <span class="badge bg-primary mb-2">{{ template.category.name }}</span>
@@ -72,9 +74,11 @@
                     </div>
                     <div class="card-footer bg-transparent d-flex gap-2">
                         {% if template.preview_url %}
-                            <a href="{{ template.preview_url }}" target="_blank" class="btn btn-outline-secondary btn-sm">Preview</a>
+                        <a href="{{ template.preview_url }}" target="_blank"
+                            class="btn btn-outline-secondary btn-sm">Preview</a>
                         {% endif %}
-                        <a href="{% url 'catalog:template_detail' template.slug %}" class="btn btn-primary btn-sm">Use This</a>
+                        <a href="{% url 'catalog:template_detail' template.slug %}" class="btn btn-primary btn-sm">Use
+                            This</a>
                     </div>
                 </div>
             </div>
@@ -88,6 +92,7 @@
 {% endif %}
 
 <!-- CTA -->
+{% if not user.is_authenticated %}
 <section class="py-5 bg-primary text-white text-center">
     <div class="container">
         <h2 class="fw-bold">Ready to launch your store?</h2>
@@ -95,4 +100,5 @@
         <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg">Create Free Account</a>
     </div>
 </section>
+{% endif %}
 {% endblock %}
