@@ -10,10 +10,14 @@ from .forms import NewOrderForm
 def dashboard_view(request):
     orders = request.user.orders.all()
     subscription = request.user.active_subscription
-    return render(request, 'orders/dashboard.html', {
-        'orders': orders,
-        'subscription': subscription,
-    })
+    return render(
+        request,
+        "orders/dashboard.html",
+        {
+            "orders": orders,
+            "subscription": subscription,
+        },
+    )
 
 
 @login_required
@@ -23,10 +27,10 @@ def new_order_step1_view(request):
     subscription = request.user.active_subscription
     if not subscription or not subscription.is_valid:
         messages.warning(request, "Please subscribe to a plan before placing an order.")
-        return redirect('subscriptions:plans')
+        return redirect("subscriptions:plans")
 
     categories = Category.objects.filter(is_active=True)
-    return render(request, 'orders/step1_category.html', {'categories': categories})
+    return render(request, "orders/step1_category.html", {"categories": categories})
 
 
 @login_required
@@ -34,59 +38,146 @@ def new_order_step2_view(request, category_slug):
     """Step 2: Select template within chosen category."""
     subscription = request.user.active_subscription
     if not subscription or not subscription.is_valid:
-        return redirect('subscriptions:plans')
+        return redirect("subscriptions:plans")
 
     category = get_object_or_404(Category, slug=category_slug, is_active=True)
     templates = category.templates.filter(is_active=True)
-    return render(request, 'orders/step2_template.html', {
-        'category': category,
-        'templates': templates,
-    })
+    return render(
+        request,
+        "orders/step2_template.html",
+        {
+            "category": category,
+            "templates": templates,
+        },
+    )
+
+
+@login_required
+def select_template_view(request):
+    """Handle template selection from category page with radio buttons."""
+    if request.method != "GET":
+        return redirect("orders:new_order")
+
+    template_id = request.GET.get("template_id")
+    if not template_id:
+        messages.error(request, "Please select a template.")
+        return redirect("orders:new_order")
+
+    try:
+        template = Template.objects.get(id=template_id, is_active=True)
+    except Template.DoesNotExist:
+        messages.error(request, "Template not found.")
+        return redirect("orders:new_order")
+
+    # Redirect to step 3 with the selected template
+    return redirect("orders:new_order_step3_by_id", template_id=template_id)
 
 
 @login_required
 def new_order_step3_view(request, template_slug):
-    """Step 3: Fill in domain + site details and confirm order."""
+    """Step 3: Fill in domain + site details and confirm order (by template slug)."""
     subscription = request.user.active_subscription
     if not subscription or not subscription.is_valid:
-        return redirect('subscriptions:plans')
+        return redirect("subscriptions:plans")
 
     template = get_object_or_404(Template, slug=template_slug, is_active=True)
 
-    if request.method == 'POST':
+    if request.method == "POST":
         form = NewOrderForm(request.POST)
         if form.is_valid():
             order = form.save(commit=False)
             order.user = request.user
             order.subscription = subscription
             order.template = template
-            order.status = 'pending'
+            order.status = "pending"
             order.save()
 
             # Notify admin of new order
             from apps.notifications.utils import notify_admin_new_order
+
             notify_admin_new_order(order)
 
-            messages.success(request, "Your order has been placed! We'll set up your site and email you the details.")
-            return redirect('orders:order_detail', pk=order.pk)
+            messages.success(
+                request,
+                "Your order has been placed! We'll set up your site and email you the details.",
+            )
+            return redirect("orders:order_detail", pk=order.pk)
     else:
-        form = NewOrderForm(initial={
-            'template': template,
-            'admin_email': request.user.email,
-        })
+        form = NewOrderForm(
+            initial={
+                "template": template,
+                "admin_email": request.user.email,
+            }
+        )
 
-    return render(request, 'orders/step3_details.html', {
-        'template': template,
-        'form': form,
-        'subscription': subscription,
-    })
+    return render(
+        request,
+        "orders/step3_details.html",
+        {
+            "template": template,
+            "form": form,
+            "subscription": subscription,
+        },
+    )
+
+
+@login_required
+def new_order_step3_by_id_view(request, template_id):
+    """Step 3: Fill in domain + site details (by template ID - from new category selection)."""
+    subscription = request.user.active_subscription
+    if not subscription or not subscription.is_valid:
+        return redirect("subscriptions:plans")
+
+    template = get_object_or_404(Template, id=template_id, is_active=True)
+
+    if request.method == "POST":
+        form = NewOrderForm(request.POST)
+        if form.is_valid():
+            order = form.save(commit=False)
+            order.user = request.user
+            order.subscription = subscription
+            order.template = template
+            order.status = "pending"
+            order.save()
+
+            # Notify admin of new order
+            from apps.notifications.utils import notify_admin_new_order
+
+            notify_admin_new_order(order)
+
+            messages.success(
+                request,
+                "Your order has been placed! We'll set up your site and email you the details.",
+            )
+            return redirect("orders:order_detail", pk=order.pk)
+    else:
+        form = NewOrderForm(
+            initial={
+                "template": template,
+                "admin_email": request.user.email,
+            }
+        )
+
+    return render(
+        request,
+        "orders/step3_details.html",
+        {
+            "template": template,
+            "form": form,
+            "subscription": subscription,
+        },
+    )
 
 
 @login_required
 def order_detail_view(request, pk):
     order = get_object_or_404(Order, pk=pk, user=request.user)
-    delivery = getattr(order, 'delivery', None)
-    return render(request, 'orders/order_detail.html', {
-        'order': order,
-        'delivery': delivery,
-    })
+    delivery = getattr(order, "delivery", None)
+    return render(
+        request,
+        "orders/order_detail.html",
+        {
+            "order": order,
+            "delivery": delivery,
+        },
+    )

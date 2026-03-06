@@ -81,10 +81,35 @@ class Template(models.Model):
         default=list,
         help_text="Key features list e.g. ['WooCommerce', 'Payment Gateway']",
     )
+
+    # WordPress integration fields
+    is_from_wordpress = models.BooleanField(
+        default=False, help_text="Fetched from WordPress.org"
+    )
+    wordpress_slug = models.CharField(
+        max_length=200, blank=True, help_text="Theme slug on WordPress.org"
+    )
+    screenshot_url = models.URLField(
+        blank=True, help_text="Theme screenshot URL from WordPress.org"
+    )
+    author_name = models.CharField(
+        max_length=200, blank=True, help_text="Theme author name"
+    )
+    rating = models.DecimalField(
+        max_digits=3, decimal_places=2, default=0, help_text="Rating from WordPress.org"
+    )
+    download_count = models.IntegerField(
+        default=0, help_text="Times downloaded from WordPress.org"
+    )
+    wordpress_url = models.URLField(
+        blank=True, help_text="Link to WordPress.org theme page"
+    )
+
     is_active = models.BooleanField(default=True)
     is_featured = models.BooleanField(default=False)
     sort_order = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ["sort_order", "name"]
