@@ -5,8 +5,11 @@ python-dotenv>=1.0
 gunicorn>=21.0
 whitenoise>=6.0
 requests>=2.28
+firebase-admin>=6.0  # Firestore database backend
 
-# Optional for production:
+# Optional database backends for future use:
 # psycopg2-binary>=2.9   # PostgreSQL
+# mysql-connector-python>=8.0  # MySQL
+
 # django-redis>=5.4      # Redis caching
 # celery>=5.3            # Background tasks (email sending)

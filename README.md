@@ -13,8 +13,50 @@ wpstore/
 │   ├── orders/          # 3-step order wizard
 │   ├── notifications/   # In-app + email notifications
 │   └── adminpanel/      # Admin fulfillment panel
+├── core/
+│   └── db/              # Database abstraction layer
 ├── templates/           # Bootstrap 5 HTML templates
 └── wpstore/             # Django settings & URLs
+```
+
+## Database Abstraction Layer
+
+WPStore uses a **database abstraction layer** that allows seamless switching between different backends without changing application code:
+
+- **Firestore** (currently active) - Fully managed NoSQL database
+- **PostgreSQL** (ready to implement)
+- **MySQL** (ready to implement)
+- **SQLite** (for development)
+
+### Why This Approach?
+
+✅ **Zero-downtime database migration** - Switch backends by changing `DB_BACKEND` env variable
+✅ **Cloud-ready** - Firestore for serverless deployment
+✅ **Future-proof** - Add new backends without refactoring code
+✅ **Testing-friendly** - Easy to mock database operations
+
+### Setup & Usage
+
+See [DATABASE_ABSTRACTION.md](DATABASE_ABSTRACTION.md) for detailed documentation on:
+- Configuring different backends
+- Using the repository pattern
+- Switching backends
+- Adding new implementations
+
+Quick start:
+```bash
+# In .env
+DB_BACKEND=firestore
+FIRESTORE_PROJECT_ID=your-project-id
+FIRESTORE_CREDENTIALS_PATH=/path/to/serviceAccountKey.json
+```
+
+Then use repositories instead of Django models:
+```python
+from core.db.repositories import get_subscription_repo
+
+repo = get_subscription_repo()
+subscriptions = repo.list(filters={'user_id': 'user123'})
 ```
 
 ## Quick Start
