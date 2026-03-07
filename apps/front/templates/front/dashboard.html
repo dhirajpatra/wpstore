@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dhanasutra</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/dashboard.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h4><i class="fas fa-shopping-bag"></i> Dhanasutra</h4>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active">
+                <a href="#overview" data-section="overview">
+                    <i class="fas fa-home"></i> Overview
+                </a>
+            </li>
+            <li>
+                <a href="#sites" data-section="sites">
+                    <i class="fas fa-globe"></i> My Sites
+                </a>
+            </li>
+            <li>
+                <a href="#subscription" data-section="subscription">
+                    <i class="fas fa-credit-card"></i> Subscription
+                </a>
+            </li>
+            <li>
+                <a href="#domains" data-section="domains">
+                    <i class="fas fa-link"></i> Domains
+                </a>
+            </li>
+            <li>
+                <a href="#billing" data-section="billing">
+                    <i class="fas fa-file-invoice-dollar"></i> Billing
+                </a>
+            </li>
+            <li>
+                <a href="#support" data-section="support">
+                    <i class="fas fa-headset"></i> AI Support
+                </a>
+            </li>
+            <li>
+                <a href="#settings" data-section="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-outline-light btn-sm w-100" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="topbar">
+            <div class="container-fluid">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 id="pageTitle">Overview</h2>
+                    <div class="user-info">
+                        <span id="userName">Loading...</span>
+                        <div class="user-avatar" id="userAvatar">U</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="container-fluid">
+                
+                <!-- Overview Section -->
+                <section id="overview-section" class="content-section active">
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-primary">
+                                    <i class="fas fa-globe"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="totalSites">0</h3>
+                                    <p>Total Sites</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-success">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="activeSites">0</h3>
+                                    <p>Active Sites</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-warning">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="pendingSites">0</h3>
+                                    <p>Provisioning</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-info">
+                                    <i class="fas fa-link"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="totalDomains">0</h3>
+                                    <p>Domains</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5>Recent Sites</h5>
+                                    <a href="#" class="btn btn-primary btn-sm" onclick="showSection('sites')">View All</a>
+                                </div>
+                                <div class="card-body">
+                                    <div id="recentSites">
+                                        <p class="text-muted">Loading sites...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h5>Quick Actions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <a href="onboarding.html" class="btn btn-primary w-100 mb-3">
+                                        <i class="fas fa-plus"></i> Create New Site
+                                    </a>
+                                    <button class="btn btn-outline-primary w-100 mb-3" onclick="showSection('subscription')">
+                                        <i class="fas fa-arrow-up"></i> Upgrade Plan
+                                    </button>
+                                    <button class="btn btn-outline-secondary w-100" onclick="showSection('support')">
+                                        <i class="fas fa-robot"></i> AI Assistant
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sites Section -->
+                <section id="sites-section" class="content-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3>My Sites</h3>
+                        <a href="onboarding.html" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create New Site
+                        </a>
+                    </div>
+                    <div id="sitesList">
+                        <p class="text-muted">Loading sites...</p>
+                    </div>
+                </section>
+
+                <!-- Subscription Section -->
+                <section id="subscription-section" class="content-section">
+                    <h3 class="mb-4">Subscription Management</h3>
+                    <div id="subscriptionInfo">
+                        <p class="text-muted">Loading subscription...</p>
+                    </div>
+                </section>
+
+                <!-- Domains Section -->
+                <section id="domains-section" class="content-section">
+                    <h3 class="mb-4">Domain Management</h3>
+                    <div id="domainsList">
+                        <p class="text-muted">Loading domains...</p>
+                    </div>
+                </section>
+
+                <!-- Billing Section -->
+                <section id="billing-section" class="content-section">
+                    <h3 class="mb-4">Billing & Payments</h3>
+                    <div id="billingInfo">
+                        <p class="text-muted">Loading billing information...</p>
+                    </div>
+                </section>
+
+                <!-- Support Section -->
+                <section id="support-section" class="content-section">
+                    <h3 class="mb-4">AI Support Assistant</h3>
+                    <div class="dashboard-card">
+                        <div class="card-body">
+                            <div class="chat-container" id="chatContainer">
+                                <div class="chat-messages" id="chatMessages">
+                                    <div class="chat-message bot">
+                                        <div class="message-avatar">
+                                            <i class="fas fa-robot"></i>
+                                        </div>
+                                        <div class="message-content">
+                                            <p>Hello! I'm your AI assistant. How can I help you today?</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chat-input-area">
+                                    <input type="text" class="form-control" id="chatInput" 
+                                        placeholder="Type your message...">
+                                    <button class="btn btn-primary" id="sendChatBtn">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings-section" class="content-section">
+                    <h3 class="mb-4">Account Settings</h3>
+                    <div class="dashboard-card">
+                        <div class="card-body">
+                            <form id="settingsForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="settingsFullName">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="settingsEmail" disabled>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="settingsPhone">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

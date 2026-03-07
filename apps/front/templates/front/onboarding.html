@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Site - Dhanasutra</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+    <style>
+        .onboarding-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem 0;
+        }
+
+        .onboarding-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: -1;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-circle {
+            background: var(--shopify-blue);
+            color: white;
+        }
+
+        .step.completed .step-circle {
+            background: #4caf50;
+            color: white;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: fadeInUp 0.5s;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .template-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .template-card:hover {
+            border-color: var(--shopify-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 255, 0.1);
+        }
+
+        .template-card.selected {
+            border-color: var(--shopify-blue);
+            background: #f0f4ff;
+        }
+
+        .ai-suggestion {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .btn-nav {
+            min-width: 120px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="onboarding-container">
+        <div class="container">
+            <div class="onboarding-card">
+                <!-- Progress Indicator -->
+                <div class="step-indicator">
+                    <div class="step active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">Account</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Business</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Template</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Domain</div>
+                    </div>
+                    <div class="step" data-step="5">
+                        <div class="step-circle">5</div>
+                        <div class="step-label">Payment</div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Account Creation -->
+                <div class="step-content active" data-step="1">
+                    <h2 class="mb-4">Create Your Account</h2>
+                    <form id="accountForm">
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="fullName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" required minlength="8">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone (Optional)</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-primary btn-nav">
+                                Next <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2: Business Information -->
+                <div class="step-content" data-step="2">
+                    <h2 class="mb-4">Tell Us About Your Business</h2>
+                    <form id="businessForm">
+                        <div class="mb-3">
+                            <label class="form-label">Business Name</label>
+                            <input type="text" class="form-control" id="businessName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Business Description</label>
+                            <textarea class="form-control" id="businessDescription" rows="4" required
+                                placeholder="Describe what your business does..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Industry/Category</label>
+                            <select class="form-select" id="industry" required>
+                                <option value="">Select...</option>
+                                <option value="Fashion & Apparel">Fashion & Apparel</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Food & Beverage">Food & Beverage</option>
+                                <option value="Health & Beauty">Health & Beauty</option>
+                                <option value="Home & Garden">Home & Garden</option>
+                                <option value="Sports & Fitness">Sports & Fitness</option>
+                                <option value="Jewelry & Accessories">Jewelry & Accessories</option>
+                                <option value="Books & Media">Books & Media</option>
+                                <option value="Toys & Games">Toys & Games</option>
+                                <option value="Automotive">Automotive</option>
+                            </select>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline-secondary btn-nav" onclick="previousStep()">
+                                <i class="fas fa-arrow-left me-2"></i> Back
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-nav">
+                                Get AI Suggestions <i class="fas fa-robot ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 3: Template Selection -->
+                <div class="step-content" data-step="3">
+                    <h2 class="mb-4">Choose Your Template</h2>
+
+                    <div id="aiSuggestion" class="ai-suggestion" style="display:none;">
+                        <h5><i class="fas fa-magic me-2"></i>AI Recommendation</h5>
+                        <p id="aiRecommendationText"></p>
+                    </div>
+
+                    <div id="templateGrid" class="template-grid">
+                        <!-- Templates will be loaded here -->
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-outline-secondary btn-nav" onclick="previousStep()">
+                            <i class="fas fa-arrow-left me-2"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-primary btn-nav" id="selectTemplateBtn" disabled>
+                            Next <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Domain Selection -->
+                <div class="step-content" data-step="4">
+                    <h2 class="mb-4">Choose Your Domain</h2>
+                    <form id="domainForm">
+                        <div class="mb-3">
+                            <label class="form-label">Domain Name</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="domainName" placeholder="mystore" required>
+                                <button class="btn btn-outline-primary" type="button" id="checkDomainBtn">
+                                    Check Availability
+                                </button>
+                            </div>
+                            <div class="form-text">
+                                Or use a free subdomain: mystore.dhanasutra.online
+                            </div>
+                        </div>
+                        <div id="domainResult" class="alert" style="display:none;"></div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="useSubdomain">
+                            <label class="form-check-label" for="useSubdomain">
+                                Use free subdomain (.dhanasutra.online)
+                            </label>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline-secondary btn-nav" onclick="previousStep()">
+                                <i class="fas fa-arrow-left me-2"></i> Back
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-nav">
+                                Next <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 5: Payment & Launch -->
+                <div class="step-content" data-step="5">
+                    <h2 class="mb-4">Complete Your Setup</h2>
+
+                    <div class="alert alert-info">
+                        <h5><i class="fas fa-gift me-2"></i>Free 3-Day Trial</h5>
+                        <p class="mb-0">Start your free trial today. No credit card required!</p>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5>Order Summary</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Selected Plan:</span>
+                                <strong id="summaryPlan">Basic</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Template:</span>
+                                <strong id="summaryTemplate">-</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Domain:</span>
+                                <strong id="summaryDomain">-</strong>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <span>Total (after trial):</span>
+                                <strong id="summaryTotal">Rs.1000/month</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-secondary btn-nav" onclick="previousStep()">
+                            <i class="fas fa-arrow-left me-2"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-success btn-lg" id="launchSiteBtn">
+                            <i class="fas fa-rocket me-2"></i> Launch My Site
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/onboarding.js"></script>
+</body>
+
+</html>

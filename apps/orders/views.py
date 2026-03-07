@@ -1,9 +1,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.http import JsonResponse
 from apps.catalog.models import Category, Template
 from .models import Order, OrderDelivery
 from .forms import NewOrderForm
+import os
+from hostinger_api.models.domains_v1_availability_availability_request import (
+    DomainsV1AvailabilityAvailabilityRequest,
+)
 
 
 @login_required
@@ -167,6 +172,46 @@ def new_order_step3_by_id_view(request, template_id):
             "subscription": subscription,
         },
     )
+
+
+@login_required
+def check_domain_view(request):
+    """AJAX view to check domain availability using Hostinger API."""
+    domain = request.GET.get("domain", "").strip()
+    if not domain:
+        return JsonResponse({"error": "Domain is required"}, status=400)
+
+    # Configure Hostinger API
+    config = Configuration()
+    config.api_key["X-API-Key"] = os.environ.get("HOSTINGER_API_KEY", "")
+    if not config.api_key["X-API-Key"]:
+        return JsonResponse({"error": "API key not configured"}, status=500)
+
+    try:
+        with ApiClient(config) as api_client:
+            api_instance = DomainsAvailabilityApi(api_client)
+            request_obj = DomainsV1AvailabilityAvailabilityRequest(domains=[domain])
+            response = api_instance.check_domain_availability_v1(request_obj)
+            # Parse response
+            if response and hasattr(response, "data"):
+                availability = response.data
+                if isinstance(availability, list) and availability:
+                    status = (
+                        availability[0].available
+                        if hasattr(availability[0], "available")
+                        else False
+                    )
+                    return JsonResponse({"available": status})
+                elif hasattr(availability, "available"):
+                    return JsonResponse({"available": availability.available})
+            # fallback link if API gave no usable result
+            icann_url = f"https://lookup.icann.org/en/lookup?name={domain}"
+            return JsonResponse(
+                {"error": "Unable to check domain", "icann": icann_url}, status=500
+            )
+    except Exception as e:
+        icann_url = f"https://lookup.icann.org/en/lookup?name={domain}"
+        return JsonResponse({"error": str(e), "icann": icann_url}, status=500)
 
 
 @login_required

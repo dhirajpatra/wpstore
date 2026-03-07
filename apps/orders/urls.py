@@ -21,5 +21,6 @@ urlpatterns = [
         views.new_order_step3_by_id_view,
         name="new_order_step3_by_id",
     ),
+    path("check-domain/", views.check_domain_view, name="check_domain"),
     path("<int:pk>/", views.order_detail_view, name="order_detail"),
 ]

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WPStore - Start Your E-commerce Journey</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{% static 'front/css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'front:index' %}">
+                <i class="fas fa-shopping-bag"></i> WPStore
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'subscriptions:plans' %}">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#resources">Resources</a>
+                    </li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-login" href="{% url 'accounts:profile' %}">Profile</a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:register' %}">Register</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-login" href="{% url 'accounts:login' %}">Log in</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% if next_step_url %}
+    <div class="alert alert-info text-center mb-0">
+        <a href="{{ next_step_url }}" class="alert-link">{{ next_step_text }}</a>
+    </div>
+    {% endif %}
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 animate-fade-in">
+                    <h1>Start your business journey with WPStore</h1>
+                    <p>Try WPStore free for 3 days, no credit card required. By entering your email, you agree to
+                        receive marketing emails from WPStore.</p>
+                    <div class="trust-badges">
+                        <div class="trust-badge">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Try for free</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>No credit card required</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fas fa-star"></i>
+                            <span>Trusted by millions</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="trial-form animate-fade-in">
+                        <h3 class="mb-4" style="color: var(--shopify-dark);">Get started today</h3>
+                        <form id="trialForm">
+                            <input type="email" class="form-control" placeholder="Enter your email address" required>
+                            <button type="submit" class="btn btn-primary w-100">
+                                Start free trial <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                            <p class="text-muted mt-3 small">
+                                By entering your email, you agree to receive marketing emails from WPStore.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number counter" data-target="2">0</div>
+                        <div class="stat-label">Million+ merchants</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number counter" data-target="175">0</div>
+                        <div class="stat-label">Countries represented</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number">Rs.222M+</div>
+                        <div class="stat-label">Total sales generated</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number counter" data-target="8000">0</div>
+                        <div class="stat-label">Apps & integrations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold mb-3">Everything you need to start selling</h2>
+                <p class="lead text-muted">WPStore has all the tools you need to start, run, and grow your business
+                </p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>Beautiful online store</h3>
+                        <p class="text-muted">Create a stunning online store with customizable themes and powerful
+                            tools.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Sell everywhere</h3>
+                        <p class="text-muted">Reach customers on social media, online marketplaces, and in-person with
+                            POS.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Secure payments</h3>
+                        <p class="text-muted">Accept all major payment methods with secure, PCI-compliant checkout.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Marketing tools</h3>
+                        <p class="text-muted">Built-in SEO and marketing features to help you reach more customers.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h3>Shipping solutions</h3>
+                        <p class="text-muted">Print labels, track packages, and manage fulfillment in one place.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>24/7 Support</h3>
+                        <p class="text-muted">Get help anytime with our dedicated support team and extensive resources.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold mb-3">Loved by entrepreneurs worldwide</h2>
+                <p class="lead text-muted">See what business owners are saying about WPStore</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "WPStore made it incredibly easy to set up my online store. Within hours, I was ready to
+                            start selling!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">BP</div>
+                            <div>
+                                <div class="fw-bold">Bharat Purohit</div>
+                                <div class="small text-muted"><a href="https://ramdevitworld.com"
+                                        target="_blank">Ramdevitworld</a> Computer hardwares importer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "The built-in analytics and marketing tools helped me grow my business faster than I ever
+                            imagined."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MK</div>
+                            <div>
+                                <div class="fw-bold">Mohan Kumar</div>
+                                <div class="small text-muted"><a href="https://wp1.dhanasutra.online" target="_blank">BS
+                                        Infotech</a> Refurbished Computers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "Customer support is amazing! They've helped me every step of the way in building my dream
+                            business."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AR</div>
+                            <div>
+                                <div class="fw-bold">Anil Ramkunde</div>
+                                <div class="small text-muted"><a href="https://dhanasutra.online" target="_blank">GPU
+                                        Shop</a> GPU and Game Shop</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold mb-3">Choose your plan</h2>
+                <p class="lead text-muted">Start with a free trial, then pick a plan that fits your needs</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h3 class="fw-bold">Basic</h3>
+                        <div class="price">Rs.1000<span class="price-period">/mo</span></div>
+                        <p class="text-muted mb-4">Everything you need to start selling</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check"></i> Online store & blog</li>
+                            <li><i class="fas fa-check"></i> Free domain</li>
+                            <li><i class="fas fa-check"></i> Unlimited products</li>
+                            <li><i class="fas fa-check"></i> 24/7 support</li>
+                            <li><i class="fas fa-check"></i> Sales channels</li>
+                            <li><i class="fas fa-check"></i> Manual order creation</li>
+                            <li><i class="fas fa-check"></i> Abandoned cart recovery</li>
+                            <li><i class="fas fa-check"></i> Automated Social Networking Post</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100"><a class="nav-link"
+                                href="{% url 'accounts:register' %}">Get Starter</a></button>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card featured">
+                        <span class="featured-badge">Most Popular</span>
+                        <h3 class="fw-bold">GenAI Business</h3>
+                        <div class="price">Rs.2000<span class="price-period">/mo</span></div>
+                        <p class="text-muted mb-4">Level up your business</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check"></i> All Basic features</li>
+                            <li><i class="fas fa-check"></i> AI Chatbot</li>
+                            <li><i class="fas fa-check"></i> Professional reports</li>
+                            <li><i class="fas fa-check"></i> 2 staff accounts</li>
+                            <li><i class="fas fa-check"></i> Gift cards</li>
+                        </ul>
+                        <button class="btn btn-primary w-100"><a class="nav-link"
+                                href="{% url 'accounts:register' %}">Get Business</a></button>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="pricing-card">
+                        <h3 class="fw-bold">Advanced</h3>
+                        <div class="price">Rs.3000<span class="price-period">/mo</span></div>
+                        <p class="text-muted mb-4">Scale your business to new heights</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check"></i> All GenAI Business features</li>
+                            <li><i class="fas fa-check"></i> AI Chatbot</li>
+                            <li><i class="fas fa-check"></i> Advanced reports</li>
+                            <li><i class="fas fa-check"></i> 15 staff accounts</li>
+                            <li><i class="fas fa-check"></i> Third-party shipping rates</li>
+                            <li><i class="fas fa-check"></i> Custom report builder</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100"><a class="nav-link"
+                                href="{% url 'accounts:register' %}">Get Enterprise</a></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to start your business?</h2>
+            <p>Try WPStore free for 3 days, no credit card required</p>
+            <button class="btn btn-secondary btn-lg"><a class="nav-link" href="{% url 'accounts:register' %}">Start Free
+                    Trial</a></button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="resources">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>Product</h5>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Apps</a></li>
+                        <li><a href="#">Themes</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Guides</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Connect</h5>
+                    <p>Follow us on social media</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 WPStore, Inc. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'front/js/script.js' %}"></script>
+</body>
+
+</html>

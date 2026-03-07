@@ -26,14 +26,23 @@
         {% for field in form %}
         <div class="mb-4">
           <label class="form-label fw-semibold">{{ field.label }}</label>
+          {% if field.name == 'domain_name' %}
+          <div class="input-group">
+            {{ field }}
+            <button class="btn btn-outline-secondary" type="button" id="check-domain-btn">Check Availability</button>
+          </div>
+          <div id="domain-status" class="mt-2"></div>
+          {% else %}
           {{ field }}
+          {% endif %}
           {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
           {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
         </div>
         {% endfor %}
         <div class="alert alert-info small">
           <i class="bi bi-info-circle me-1"></i>
-          After placing your order, our team will set up your WooCommerce store and email you the credentials within 24-48 hours.
+          After placing your order, our team will set up your WooCommerce store and email you the credentials within
+          24-48 hours.
         </div>
         <button type="submit" class="btn btn-accent btn-lg w-100">
           <i class="bi bi-rocket me-2"></i>Place Order
@@ -42,4 +51,42 @@
     </div>
   </div>
 </div>
+
+<script>
+  document.getElementById('check-domain-btn').addEventListener('click', function () {
+    const domainInput = document.getElementById('id_domain_name');
+    const domain = domainInput.value.trim();
+    const statusDiv = document.getElementById('domain-status');
+    if (!domain) {
+      statusDiv.textContent = 'Please enter a domain';
+      return;
+    }
+    statusDiv.textContent = 'Checking...';
+    fetch(`{% url 'orders:check_domain' %}?domain=${encodeURIComponent(domain)}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.available === true) {
+          statusDiv.innerHTML = '<span class="text-success">Available</span>';
+        } else if (data.available === false) {
+          statusDiv.innerHTML = '<span class="text-danger">Not available</span>';
+        } else if (data.error) {
+          let msg = `<span class="text-warning">${data.error}</span>`;
+          if (data.icann) {
+            msg += `<br><a href="${data.icann}" target="_blank">Check on ICANN</a>`;
+          }
+          statusDiv.innerHTML = msg;
+        } else {
+          statusDiv.innerHTML = '<span class="text-warning">Unknown response</span>';
+        }
+      })
+      .catch(err => {
+        statusDiv.innerHTML = `<span class="text-danger">Error: ${err}</span>`;
+      });
+  });
+</script>
+<script>
+  // Optionally handle fallback link display
+  // when server returns icann url in error response.
+</script>
+
 {% endblock %}

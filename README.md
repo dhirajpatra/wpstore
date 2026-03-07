@@ -19,6 +19,17 @@ wpstore/
 
 ## Quick Start
 
+### Hostinger API Setup
+
+This project uses the Hostinger Python SDK to perform domain availability checks during order setup. You need to set the `HOSTINGER_API_KEY` environment variable with your Hostinger API key:
+
+```bash
+export HOSTINGER_API_KEY="your_hostinger_api_key_here"
+```
+
+Make sure this variable is available when running Django (e.g. in your `.env`).
+
+
 ```bash
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
@@ -48,14 +59,17 @@ print('Done')
 
 ## Create Sample Data
 
+> **Note:** Plan prices have been updated to ₹1000, ₹2000, and ₹3000. Running `python manage.py migrate` will adjust existing database records accordingly via a data migration.
+
+
 ```python
 # Run in: python manage.py shell
 from apps.subscriptions.models import Plan
 from apps.catalog.models import Category, Template
 
-Plan.objects.create(name='Basic', slug='basic', price=999, billing_cycle='monthly',
+Plan.objects.create(name='Basic', slug='basic', price=1000, billing_cycle='monthly',
     max_sites=1, features=['1 WooCommerce Site','Free SSL','Email Setup'])
-Plan.objects.create(name='Pro', slug='pro', price=1999, billing_cycle='monthly',
+Plan.objects.create(name='Pro', slug='pro', price=2000, billing_cycle='monthly',
     max_sites=3, features=['3 Sites','Free SSL','Email Setup','Priority Support'], is_featured=True)
 
 cat = Category.objects.create(name='Fashion', slug='fashion', icon='fa-shirt')

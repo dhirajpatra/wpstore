@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     "apps.orders.apps.OrdersConfig",
     "apps.notifications.apps.NotificationsConfig",
     "apps.adminpanel.apps.AdminpanelConfig",
+    "apps.front.apps.FrontConfig",
 ]
 
 MIDDLEWARE = [
