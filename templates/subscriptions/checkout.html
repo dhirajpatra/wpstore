@@ -1,5 +1,5 @@
 {% extends "base/base.html" %}
-{% block title %}Checkout — {{ plan.name }}{% endblock %}
+{% block title %}{{ title }}{% endblock %}
 {% block content %}
 <div class="container py-5">
     <div class="row justify-content-center">
@@ -13,16 +13,19 @@
                         <span>Plan</span><strong>{{ plan.name }}</strong>
                     </div>
                     <div class="d-flex justify-content-between mb-3">
-                        <span>Billing</span><strong>{{ plan.get_billing_cycle_display }}</strong>
+                        <span>Billing</span><strong>{{ billing|title }}</strong>
                     </div>
                     <hr>
                     <div class="d-flex justify-content-between mb-4">
                         <span class="fw-bold fs-5">Total</span>
-                        <strong class="fs-5">₹{{ plan.price }}</strong>
+                        <div class="text-end">
+                            <s class="text-muted">₹{{ plan.price|floatformat:0 }}</s><br>
+                            <strong class="fs-4 text-primary">₹{{ total_price|floatformat:0 }}</strong>
+                        </div>
                     </div>
                     {% if razorpay_key %}
                     <button id="rzp-btn" class="btn btn-success w-100 btn-lg">
-                        <i class="fa fa-lock me-2"></i>Pay ₹{{ plan.price }} Securely
+                        <i class="fa fa-lock me-2"></i>Pay ₹{{ total_price|floatformat:0 }} Securely
                     </button>
                     {% else %}
                     <div class="alert alert-warning">

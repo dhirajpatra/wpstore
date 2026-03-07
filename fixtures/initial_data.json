@@ -6,8 +6,8 @@
       "name": "Starter",
       "slug": "starter",
       "description": "Perfect to get started with one store.",
-      "price": "1000.00",
-      "billing_cycle": "monthly",
+      "price": "12000.00",
+      "billing_cycle": "yearly",
       "features": [
         "1 WooCommerce Store",
         "Free SSL",
@@ -27,8 +27,8 @@
       "name": "Business",
       "slug": "business",
       "description": "Scale your business with up to 3 stores.",
-      "price": "2000.00",
-      "billing_cycle": "monthly",
+      "price": "24000.00",
+      "billing_cycle": "yearly",
       "features": [
         "3 WooCommerce Stores",
         "Free SSL",
@@ -49,8 +49,8 @@
       "name": "Enterprise",
       "slug": "enterprise",
       "description": "Unlimited stores for power users.",
-      "price": "3000.00",
-      "billing_cycle": "monthly",
+      "price": "36000.00",
+      "billing_cycle": "yearly",
       "features": [
         "Unlimited Stores",
         "Free SSL",

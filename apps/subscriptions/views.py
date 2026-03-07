@@ -9,6 +9,8 @@ from .models import Plan, Subscription
 
 def plans_view(request):
     plans = Plan.objects.filter(is_active=True)
+    for plan in plans:
+        plan.discounted_price = (plan.price * 10) / 12
     active_sub = None
     if request.user.is_authenticated:
         active_sub = request.user.active_subscription
@@ -24,14 +26,37 @@ def plans_view(request):
 
 
 @login_required
-def checkout_view(request, plan_slug):
+def checkout_view(request, plan_slug, billing="yearly"):
     plan = get_object_or_404(Plan, slug=plan_slug, is_active=True)
+
+    # Validate billing
+    if billing not in ["free", "yearly"]:
+        messages.error(request, "Invalid billing option.")
+        return redirect("subscriptions:plans")
 
     # Check if user already has active subscription
     if request.user.active_subscription:
         messages.info(request, "You already have an active subscription.")
         return redirect("subscriptions:my_subscription")
 
+    if billing == "free":
+        # Create free trial subscription
+        from django.utils import timezone
+        from datetime import timedelta
+
+        subscription = Subscription.objects.create(
+            user=request.user,
+            plan=plan,
+            status="active",
+            amount_paid=0,
+            billing_cycle="free",
+            started_at=timezone.now(),
+            expires_at=timezone.now() + timedelta(days=3),
+        )
+        messages.success(request, "Free trial activated! Enjoy 3 days of service.")
+        return redirect("orders:dashboard")
+
+    # For yearly, proceed with payment
     # Check if Razorpay is configured
     if not settings.RAZORPAY_KEY_ID or not settings.RAZORPAY_KEY_SECRET:
         messages.error(
@@ -45,17 +70,23 @@ def checkout_view(request, plan_slug):
             auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET)
         )
 
+        # Calculate amount
+        total_price = (plan.price * 10) / 12
+        amount_paise = int(total_price * 100)
+        title_suffix = " (Yearly)"
+
         # Create subscription in pending state
         subscription = Subscription.objects.create(
             user=request.user,
             plan=plan,
             status="pending_payment",
             amount_paid=0,  # Will be updated after payment
+            billing_cycle=billing,
         )
 
         # Create Razorpay order
         order_data = {
-            "amount": int(plan.price * 100),  # Amount in paise
+            "amount": amount_paise,  # Amount in paise
             "currency": "INR",
             "receipt": f"sub_{subscription.id}",
             "payment_capture": 1,  # Auto capture
@@ -69,10 +100,12 @@ def checkout_view(request, plan_slug):
         context = {
             "plan": plan,
             "subscription": subscription,
+            "billing": billing,
+            "total_price": total_price,
             "razorpay_key": settings.RAZORPAY_KEY_ID,
             "amount_paise": order_data["amount"],
             "order_id": order["id"],
-            "title": f"Checkout: {plan.name}",
+            "title": f"Checkout: {plan.name}{title_suffix}",
         }
         return render(request, "subscriptions/checkout.html", context)
 
@@ -89,7 +122,9 @@ def checkout_view(request, plan_slug):
         # Clean up the pending subscription
         if "subscription" in locals():
             subscription.delete()
-        messages.error(request, "An unexpected error occurred. Please try again.")
+        messages.error(
+            request, f"An unexpected error occurred: {str(e)}. Please try again."
+        )
         return redirect("subscriptions:plans")
 
 
@@ -148,14 +183,16 @@ def payment_verify_view(request):
 
         subscription.status = "active"
         subscription.payment_id = payment_id
-        subscription.amount_paid = subscription.plan.price
+        # Set amount_paid based on billing_cycle
+        if subscription.billing_cycle == "yearly":
+            subscription.amount_paid = (subscription.plan.price * 10) / 12
+            days = 365
+        else:
+            # This should not happen for paid subscriptions
+            subscription.amount_paid = 0
+            days = 0
 
-        # Set expiration date based on billing cycle
-        if subscription.plan.billing_cycle == "monthly":
-            subscription.expires_at = timezone.now() + timedelta(days=30)
-        elif subscription.plan.billing_cycle == "yearly":
-            subscription.expires_at = timezone.now() + timedelta(days=365)
-        # lifetime has no expiration
+        subscription.expires_at = timezone.now() + timedelta(days=days)
 
         subscription.save()
 

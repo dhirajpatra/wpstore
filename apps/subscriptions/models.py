@@ -48,6 +48,9 @@ class Subscription(models.Model):
         max_length=300, blank=True, help_text="Razorpay/Stripe Payment ID"
     )
     amount_paid = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    billing_cycle = models.CharField(
+        max_length=20, choices=Plan.BILLING_CHOICES, default="yearly"
+    )
     started_at = models.DateTimeField(auto_now_add=True)
     expires_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

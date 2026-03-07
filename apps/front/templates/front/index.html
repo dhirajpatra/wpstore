@@ -268,8 +268,9 @@
             <div class="row">
                 <div class="col-md-4 mb-4">
                     <div class="pricing-card">
-                        <h3 class="fw-bold">Basic</h3>
-                        <div class="price">Rs.1000<span class="price-period">/mo</span></div>
+                        <h3 class="fw-bold">Starter</h3>
+                        <div class="price"> <s class="text-muted">Rs.1000</s><br>Rs.834<span
+                                class="price-period">/month</span></div>
                         <p class="text-muted mb-4">Everything you need to start selling</p>
                         <ul class="features-list">
                             <li><i class="fas fa-check"></i> Online store & blog</li>
@@ -281,15 +282,18 @@
                             <li><i class="fas fa-check"></i> Abandoned cart recovery</li>
                             <li><i class="fas fa-check"></i> Automated Social Networking Post</li>
                         </ul>
-                        <button class="btn btn-outline-primary w-100"><a class="nav-link"
-                                href="{% url 'accounts:register' %}">Get Starter</a></button>
+                        <div class="d-flex flex-column gap-2">
+                            <a href="{% url 'accounts:register' %}?plan=starter&billing=free"
+                                class="btn btn-primary">Start Free Trial</a>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-4 mb-4">
                     <div class="pricing-card featured">
                         <span class="featured-badge">Most Popular</span>
-                        <h3 class="fw-bold">GenAI Business</h3>
-                        <div class="price">Rs.2000<span class="price-period">/mo</span></div>
+                        <h3 class="fw-bold">Business</h3>
+                        <div class="price"> <s class="text-muted">Rs.2000</s><br>Rs.1667<span
+                                class="price-period">/month</span></div>
                         <p class="text-muted mb-4">Level up your business</p>
                         <ul class="features-list">
                             <li><i class="fas fa-check"></i> All Basic features</li>
@@ -298,14 +302,17 @@
                             <li><i class="fas fa-check"></i> 2 staff accounts</li>
                             <li><i class="fas fa-check"></i> Gift cards</li>
                         </ul>
-                        <button class="btn btn-primary w-100"><a class="nav-link"
-                                href="{% url 'accounts:register' %}">Get Business</a></button>
+                        <div class="d-flex flex-column gap-2">
+                            <a href="{% url 'accounts:register' %}?plan=business&billing=free"
+                                class="btn btn-primary">Start Free Trial</a>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-4 mb-4">
                     <div class="pricing-card">
-                        <h3 class="fw-bold">Advanced</h3>
-                        <div class="price">Rs.3000<span class="price-period">/mo</span></div>
+                        <h3 class="fw-bold">Enterprise</h3>
+                        <div class="price"> <s class="text-muted">Rs.3000</s><br>Rs.2500<span
+                                class="price-period">/month</span></div>
                         <p class="text-muted mb-4">Scale your business to new heights</p>
                         <ul class="features-list">
                             <li><i class="fas fa-check"></i> All GenAI Business features</li>
@@ -315,8 +322,10 @@
                             <li><i class="fas fa-check"></i> Third-party shipping rates</li>
                             <li><i class="fas fa-check"></i> Custom report builder</li>
                         </ul>
-                        <button class="btn btn-outline-primary w-100"><a class="nav-link"
-                                href="{% url 'accounts:register' %}">Get Enterprise</a></button>
+                        <div class="d-flex flex-column gap-2">
+                            <a href="{% url 'accounts:register' %}?plan=enterprise&billing=free"
+                                class="btn btn-primary">Start Free Trial</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -328,7 +337,8 @@
         <div class="container">
             <h2>Ready to start your business?</h2>
             <p>Try WPStore free for 3 days, no credit card required</p>
-            <button class="btn btn-secondary btn-lg"><a class="nav-link" href="{% url 'accounts:register' %}">Start Free
+            <button class="btn btn-secondary btn-lg"><a class="nav-link"
+                    href="{% url 'accounts:register' %}?plan=starter&billing=free">Start Free
                     Trial</a></button>
         </div>
     </section>
