@@ -10,9 +10,14 @@ logger = logging.getLogger(__name__)
 
 # Category keyword mapping for matching WordPress themes
 CATEGORY_KEYWORDS = {
-    'fashion': ['fashion', 'clothing', 'apparel', 'boutique', 'dress', 'garment', 'wardrobe', 'style', 'shop'],
-    'electronics': ['electronics', 'tech', 'gadget', 'device', 'computer', 'mobile', 'hardware', 'digital', 'electronic'],
-    'food': ['food', 'restaurant', 'cafe', 'bakery', 'dessert', 'coffee', 'pizzeria', 'diner', 'bistro', 'food shop'],
+    'fashion': ['fashion', 'clothing', 'apparel', 'boutique', 'dress', 'garment', 'wardrobe', 'style', 'shop', 'shoe', 'shirt', 'watch', 'wear'],
+    'electronics': ['electronics', 'tech', 'gadget', 'device', 'computer', 'mobile', 'hardware', 'digital', 'electronic', 'phone', 'laptop', 'camera'],
+    'food': ['food', 'restaurant', 'cafe', 'bakery', 'dessert', 'coffee', 'pizzeria', 'diner', 'bistro', 'food shop', 'grocery', 'organic', 'vegetable', 'fruit'],
+    'beauty': ['beauty', 'salon', 'makeup', 'cosmetic', 'spa', 'hair', 'wellness', 'fragrance', 'perfume', 'skincare', 'yoga'],
+    'home': ['home', 'furniture', 'interior', 'decor', 'architecture', 'kitchen', 'cleaning', 'garden', 'living', 'bedroom', 'real estate', 'architect'],
+    'jewellery': ['jewellery', 'jewelry', 'ornament', 'diamond', 'gold', 'accessories', 'gemstone', 'bracelet', 'necklace', 'earring'],
+    'sports': ['sports', 'fitness', 'gym', 'workout', 'yoga', 'athlete', 'cycling', 'soccer', 'football', 'basketball', 'training'],
+    'books': ['book', 'stationery', 'publishing', 'library', 'education', 'learning', 'school', 'university', 'bookstore', 'author'],
 }
 
 
