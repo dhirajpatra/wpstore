@@ -3,6 +3,8 @@ from apps.catalog.models import Category, Template
 from apps.catalog.wordpress_fetcher import (
     fetch_wordpress_themes,
     match_themes_to_category,
+    CATEGORY_KEYWORDS,
+    calculate_match_score,
 )
 from django.utils.text import slugify
 import logging
