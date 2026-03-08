@@ -34,31 +34,25 @@ def fetch_wordpress_themes(search_query='commerce', pages=5, browse=None):
         list: List of theme dictionaries with metadata
     """
     themes = []
-    api_url = 'https://api.wordpress.org/themes/info/1.2/'
+    api_url = 'https://api.wordpress.org/themes/info/1.1/'
     
     for page in range(1, pages + 1):
         try:
-            import json
-            request_data = {
-                'page': page,
-                'per_page': 50,
-                'fields': {
-                    'description': True,
-                    'rating': True,
-                    'downloaded': True,
-                    'screenshot_url': True,
-                    'homepage': True,
-                }
-            }
-            if browse:
-                request_data['browse'] = browse
-            else:
-                request_data['search'] = search_query
-
+            # Using v1.1 format with direct URL parameters for reliable pagination
             params = {
                 'action': 'query_themes',
-                'request': json.dumps(request_data)
+                'request[page]': str(page),
+                'request[per_page]': '50',
+                'request[fields][description]': '1',
+                'request[fields][rating]': '1',
+                'request[fields][downloaded]': '1',
+                'request[fields][screenshot_url]': '1',
+                'request[fields][author]': '1',
             }
+            if browse:
+                params['request[browse]'] = browse
+            else:
+                params['request[search]'] = search_query
             
             response = requests.get(api_url, params=params, timeout=15)
             response.raise_for_status()
