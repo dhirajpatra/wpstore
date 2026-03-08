@@ -1,0 +1,49 @@
+<!-- Footer -->
+<footer class="footer" id="resources">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <h5>Product</h5>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="{% url 'subscriptions:plans' %}">Pricing</a></li>
+                    <li><a href="{% url 'catalog:categories' %}">Templates</a></li>
+                    <li><a href="{% url 'front:index' %}">Home</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5>Company</h5>
+                <ul>
+                    <li><a href="{% url 'front:about' %}">About Us</a></li>
+                    <li><a href="{% url 'front:contact' %}">Contact</a></li>
+                    <li><a href="{% url 'front:terms' %}">Terms</a></li>
+                    <li><a href="{% url 'front:privacy_policy' %}">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5>Resources</h5>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Guides</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="{% url 'front:refund_policy' %}">Refund Policy</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h5>Connect</h5>
+                <p>Follow us on social media</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 WPStore, Inc. All rights reserved. | <a href="{% url 'front:privacy_policy' %}"
+                    class="text-muted text-decoration-none">Privacy Policy</a> | <a href="{% url 'front:terms' %}"
+                    class="text-muted text-decoration-none">Terms of Service</a></p>
+        </div>
+    </div>
+</footer>
