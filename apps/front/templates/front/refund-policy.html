@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Refund Policy - Dhanasutra{% endblock %}
+
+{% block extra_css %}
+<style>
+    h1,
+    h2 {
+        color: #9b59b6;
+    }
+
+    .notice {
+        background: #f1f9fe;
+        padding: 15px;
+        border-left: 4px solid #9b59b6;
+        margin: 20px 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 800px;">
+    <h1>Refund & Payment Policy</h1>
+    <p>At Dhanasutra, we offer a unique value proposition: a one-time payment for a full-featured e-commerce website.
+        Because of this heavily discounted, non-subscription model, our refund policy is simple and transparent.</p>
+
+    <div class="notice">
+        <strong>Please read carefully before making a payment.</strong>
+    </div>
+
+    <h2>No Automatic Refunds</h2>
+    <p>Due to the significant time and resources invested in setting up your store from day one, we do not offer refunds
+        once the project work has begun. The one-time fee covers the development work required to get your store live.
+    </p>
+
+    <h2>Our Commitment</h2>
+    <p>We are committed to your satisfaction. Before we start, we will discuss your requirements in detail. We will
+        provide you with a demo or a clear plan. We will not begin work until you are happy with the scope. Our goal is
+        to deliver the store you agreed upon.</p>
+
+    <h2>Disputes</h2>
+    <p>If you have an issue with the delivered work, we encourage you to contact us immediately. We will do our best to
+        resolve any problems and ensure your store functions as promised. We are reasonable people building tools for
+        reasonable business owners.</p>
+
+    <h2>Contact for Clarification</h2>
+    <p>If you have any questions about our payment or refund policy before placing an order, please <a
+            href="{% url 'front:index' %}">contact us</a>.</p>
+</div>
+{% endblock %}

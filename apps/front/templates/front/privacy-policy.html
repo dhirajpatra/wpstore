@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Privacy Policy - Dhanasutra{% endblock %}
+
+{% block extra_css %}
+<style>
+    h1,
+    h2 {
+        color: #9b59b6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 800px;">
+    <h1>Privacy Policy</h1>
+    <p>Last updated: March 2026</p>
+
+    <p>At Dhanasutra, accessible from dhanasutra.online, one of our main priorities is the privacy of our visitors. This
+        Privacy Policy document contains types of information that is collected and recorded by Dhanasutra and how we
+        use it.</p>
+
+    <h2>Information We Collect</h2>
+    <p>When you sign up for our e-commerce development services, we may ask for your name, business name, contact
+        information, and payment details. This information is used to fulfill our service to you.</p>
+
+    <h2>How We Use Your Information</h2>
+    <p>We use the information we collect to:</p>
+    <ul>
+        <li>Build and manage your e-commerce website.</li>
+        <li>Process your one-time payment securely.</li>
+        <li>Communicate with you about your project.</li>
+        <li>Send occasional updates about our services (you can opt out anytime).</li>
+    </ul>
+
+    <h2>Data Security</h2>
+    <p>We are committed to ensuring that your information is secure. In order to prevent unauthorized access or
+        disclosure, we have put in place suitable physical, electronic and managerial procedures to safeguard and secure
+        the information we collect online.</p>
+
+    <h2>Third-Party Disclosure</h2>
+    <p>We do not sell, trade, or otherwise transfer your personally identifiable information to outside parties. This
+        does not include trusted third parties who assist us in operating our website (like payment gateways), so long
+        as those parties agree to keep this information confidential.</p>
+
+    <h2>Contact Us</h2>
+    <p>If you have any questions about this privacy policy, please contact us through the information on our <a
+            href="{% url 'front:index' %}">Contact Page</a>.</p>
+</div>
+{% endblock %}

@@ -12,5 +12,20 @@ def index_view(request):
 
     # not logged in, show marketing landing
     context = {}
-    # we could still calculate next_step_text for guests but not needed now
     return render(request, "front/index.html", context)
+
+
+def about_view(request):
+    return render(request, "front/about.html")
+
+
+def privacy_policy_view(request):
+    return render(request, "front/privacy-policy.html")
+
+
+def terms_view(request):
+    return render(request, "front/terms.html")
+
+
+def refund_policy_view(request):
+    return render(request, "front/refund-policy.html")
