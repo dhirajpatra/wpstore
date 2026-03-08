@@ -22,12 +22,18 @@ except ImportError:
 def dashboard_view(request):
     orders = request.user.orders.all()
     subscription = request.user.active_subscription
+    
+    from .gemini_service import GeminiChatService
+    service = GeminiChatService(request.user)
+    remaining_tokens = service.get_remaining_tokens()
+    
     return render(
         request,
         "orders/dashboard.html",
         {
             "orders": orders,
             "subscription": subscription,
+            "remaining_tokens": remaining_tokens,
         },
     )
 
@@ -236,3 +242,7 @@ def order_detail_view(request, pk):
             "delivery": delivery,
         },
     )
+
+
+# AI Chat Import
+from .chat_views import chat_endpoint

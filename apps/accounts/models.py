@@ -16,6 +16,11 @@ class User(AbstractUser):
     country = models.CharField(max_length=100, default='India')
     pincode = models.CharField(max_length=20, blank=True)
     is_email_verified = models.BooleanField(default=False)
+    
+    # AI Chat Token Tracking
+    daily_token_usage = models.IntegerField(default=0)
+    last_token_reset = models.DateTimeField(auto_now_add=True)
+    
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

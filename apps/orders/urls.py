@@ -23,4 +23,5 @@ urlpatterns = [
     ),
     path("check-domain/", views.check_domain_view, name="check_domain"),
     path("<int:pk>/", views.order_detail_view, name="order_detail"),
+    path("chat/", views.chat_endpoint, name="chat"),
 ]
