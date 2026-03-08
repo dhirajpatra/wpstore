@@ -70,88 +70,84 @@ class Command(BaseCommand):
                 Category.objects.create(**cat_data)
             categories = Category.objects.filter(is_active=True)
 
-        # Process themes for each category
+        # Process themes
         total_created = 0
         total_updated = 0
+        
+        # Get general category as fallback
+        general_category, _ = Category.objects.get_or_create(
+            slug='general', 
+            defaults={'name': 'General & Others', 'icon': 'fa-shop', 'is_active': True}
+        )
 
-        for category in categories:
-            self.stdout.write(f"\n📂 Processing category: {category.name}")
+        for theme_data in themes:
+            try:
+                # Find best matching category
+                best_category = None
+                highest_score = 0
+                
+                for category in categories:
+                    if category.slug == 'general':
+                        continue
+                        
+                    keywords = CATEGORY_KEYWORDS.get(category.slug, [])
+                    score = calculate_match_score(
+                        theme_data['name'], 
+                        theme_data['description'], 
+                        keywords
+                    )
+                    
+                    if score > highest_score:
+                        highest_score = score
+                        best_category = category
+                
+                # Fallback to general if no match
+                if not best_category:
+                    best_category = general_category
 
-            # Match themes to category
-            matched_themes = match_themes_to_category(themes, category.slug)
+                # Create unique slug
+                theme_slug = f"{slugify(theme_data['name'])}-{theme_data['wordpress_slug']}"[:100]
 
-            if not matched_themes:
-                self.stdout.write(
-                    self.style.WARNING(f"  ⚠️  No matching themes for {category.name}")
-                )
-                continue
-
-            # Take top 10 matched themes (5 best + 5 random from rest)
-            selected_themes = matched_themes[:10]
-
-            for theme_data in selected_themes:
+                # Parse rating/downloads
                 try:
-                    # Create unique slug combining name and wordpress slug
-                    theme_slug = (
-                        f"{slugify(theme_data['name'])}-{theme_data['wordpress_slug']}"[
-                            :100
-                        ]
-                    )
+                    rating = float(theme_data.get("rating", 0)) or 0
+                    rating = min(max(rating, 0), 9.99)
+                except:
+                    rating = 0
+                try:
+                    download_count = int(theme_data.get("download_count", 0)) or 0
+                except:
+                    download_count = 0
 
-                    # Safely extract and validate numeric fields
-                    try:
-                        rating = float(theme_data.get("rating", 0)) or 0
-                        # Ensure rating is within valid range for DecimalField(max_digits=3, decimal_places=2)
-                        rating = min(max(rating, 0), 9.99)
-                    except (ValueError, TypeError):
-                        rating = 0
+                # Get or create template
+                template, created = Template.objects.get_or_create(
+                    wordpress_slug=theme_data["wordpress_slug"],
+                    defaults={
+                        "name": theme_data["name"],
+                        "slug": theme_slug,
+                        "category": best_category,
+                        "description": theme_data["description"],
+                        "screenshot_url": theme_data["screenshot_url"],
+                        "author_name": theme_data["author_name"],
+                        "rating": rating,
+                        "download_count": download_count,
+                        "wordpress_url": theme_data["wordpress_url"],
+                        "is_from_wordpress": True,
+                        "is_active": True,
+                    },
+                )
 
-                    try:
-                        download_count = int(theme_data.get("download_count", 0)) or 0
-                    except (ValueError, TypeError):
-                        download_count = 0
+                if created:
+                    total_created += 1
+                else:
+                    # Update existing
+                    template.rating = rating
+                    template.download_count = download_count
+                    template.save()
+                    total_updated += 1
 
-                    # Get or create template
-                    template, created = Template.objects.get_or_create(
-                        wordpress_slug=theme_data["wordpress_slug"],
-                        defaults={
-                            "name": theme_data["name"],
-                            "slug": theme_slug,
-                            "category": category,
-                            "description": theme_data["description"],
-                            "screenshot_url": theme_data["screenshot_url"],
-                            "author_name": theme_data["author_name"],
-                            "rating": rating,
-                            "download_count": download_count,
-                            "wordpress_url": theme_data["wordpress_url"],
-                            "is_from_wordpress": True,
-                            "is_active": True,
-                        },
-                    )
-
-                    if created:
-                        total_created += 1
-                        self.stdout.write(f'  ✅ Created: {theme_data["name"]}')
-                    else:
-                        # Update existing
-                        template.rating = float(theme_data.get("rating", 0))
-                        template.download_count = int(
-                            theme_data.get("download_count", 0)
-                        )
-                        template.save()
-                        total_updated += 1
-                        self.stdout.write(f'  🔄 Updated: {theme_data["name"]}')
-
-                except Exception as e:
-                    import traceback
-
-                    self.stdout.write(
-                        self.style.ERROR(
-                            f'  ❌ Error processing {theme_data["name"]}: {type(e).__name__}: {str(e)}'
-                        )
-                    )
-                    # Skip this theme but continue processing others
-                    logger.exception(f"Failed to process theme {theme_data['name']}")
+            except Exception as e:
+                self.stdout.write(self.style.ERROR(f"  ❌ Error processing {theme_data['name']}: {e}"))
 
         self.stdout.write(self.style.SUCCESS(f"\n✅ Complete!"))
         self.stdout.write(f"   Created: {total_created}")
