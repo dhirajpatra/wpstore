@@ -28,15 +28,25 @@ def fetch_wordpress_themes(search_query='commerce', pages=5):
         list: List of theme dictionaries with metadata
     """
     themes = []
-    api_url = 'https://api.wordpress.org/themes/info/1.1/'
+    api_url = 'https://api.wordpress.org/themes/info/1.2/'
     
     for page in range(1, pages + 1):
         try:
+            import json
             params = {
                 'action': 'query_themes',
-                'request[search]': search_query,
-                'request[page]': str(page),
-                'request[per_page]': '50',
+                'request': json.dumps({
+                    'search': search_query,
+                    'page': page,
+                    'per_page': 50,
+                    'fields': {
+                        'description': True,
+                        'rating': True,
+                        'downloaded': True,
+                        'screenshot_url': True,
+                        'homepage': True,
+                    }
+                })
             }
             
             response = requests.get(api_url, params=params, timeout=15)
@@ -83,12 +93,24 @@ def parse_api_theme(theme_data):
         if not download_count or download_count is None:
             download_count = 0
         
+        # Author can be a dict (v1.2) or string (v1.1)
+        author = theme_data.get('author', '')
+        if isinstance(author, dict):
+            author_name = author.get('display_name', author.get('author', ''))
+        else:
+            author_name = str(author)
+        
+        # Screenshot URL
+        screenshot = theme_data.get('screenshot_url', '')
+        if screenshot and not screenshot.startswith('http'):
+            screenshot = 'https:' + screenshot
+        
         return {
             'name': theme_data.get('name', ''),
             'wordpress_slug': theme_data.get('slug', ''),
             'description': theme_data.get('description', ''),
-            'screenshot_url': 'https:' + theme_data.get('screenshot_url', '') if theme_data.get('screenshot_url') else '',
-            'author_name': theme_data.get('author', ''),
+            'screenshot_url': screenshot,
+            'author_name': author_name,
             'rating': rating,
             'download_count': download_count,
             'wordpress_url': f"https://wordpress.org/themes/{theme_data.get('slug', '')}/",
