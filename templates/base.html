@@ -13,9 +13,87 @@
             background: #f8f9fa;
         }
 
+        .navbar {
+            padding: 1rem 0;
+            background: white;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+        }
+
         .navbar-brand {
             font-weight: 700;
-            font-size: 1.4rem;
+            font-size: 1.5rem;
+            color: #0000FF !important;
+        }
+
+        .nav-link {
+            color: #1a1a1a !important;
+            font-weight: 500;
+        }
+
+        /* Footer Styles to match Home Page */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 0 30px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin-top: 50px;
+        }
+
+        .footer h5 {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: #ccc;
+        }
+
+        .social-links a:hover {
+            background: #0000FF;
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
         }
 
         .card-hover:hover {
@@ -58,10 +136,10 @@
 
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
         <div class="container">
             <a class="navbar-brand" href="{% url 'front:index' %}">
-                <i class="fa-brands fa-wordpress me-1"></i> WPStore
+                <i class="fas fa-shopping-bag me-1"></i> WPStore
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
                 <span class="navbar-toggler-icon"></span>
@@ -107,7 +185,8 @@
                     {% else %}
                     <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Login</a></li>
                     <li class="nav-item"><a class="nav-link btn btn-primary text-white px-3 ms-1"
-                            href="{% url 'accounts:register' %}">Get Started</a></li>
+                            href="{% url 'accounts:register' %}" style="background-color: #0000FF; border: none;">Get
+                            Started</a></li>
                     {% endif %}
                 </ul>
             </div>
@@ -127,27 +206,7 @@
 
     {% block content %}{% endblock %}
 
-    <footer class="bg-dark text-muted mt-5 py-4">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6 text-center text-md-start">
-                    <p class="mb-0">&copy; 2026 WPStore. All rights reserved.</p>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <ul class="list-inline mb-0">
-                        <li class="list-inline-item"><a href="{% url 'front:about' %}"
-                                class="text-muted text-decoration-none">About Us</a></li>
-                        <li class="list-inline-item ms-3"><a href="{% url 'front:privacy_policy' %}"
-                                class="text-muted text-decoration-none">Privacy Policy</a></li>
-                        <li class="list-inline-item ms-3"><a href="{% url 'front:terms' %}"
-                                class="text-muted text-decoration-none">Terms</a></li>
-                        <li class="list-inline-item ms-3"><a href="{% url 'front:refund_policy' %}"
-                                class="text-muted text-decoration-none">Refund Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </footer>
+    {% include 'front/footer.html' %}
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     {% if user.is_authenticated %}
