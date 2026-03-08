@@ -1,32 +1,46 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>Contact Us - Dhanasutra</title>
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Dhanasutra{% endblock %}
+
+{% block extra_css %}
 <style>
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 40px auto; padding: 0 20px; }
-h1 { color: #9b59b6; }
-.contact-method { background: #f5f5f5; padding: 15px; border-radius: 5px; margin: 15px 0; }
+    h1,
+    h2 {
+        color: #9b59b6;
+    }
+
+    .contact-method {
+        border-left: 4px solid #9b59b6;
+        padding-left: 15px;
+        margin-bottom: 30px;
+    }
 </style>
-</head>
-<body>
-<h1>Get in Touch</h1>
-<p>Have questions about our one-time payment model? Ready to start your e-commerce journey at a heavily discounted price? We're here to help.</p>
+{% endblock %}
 
-<div class="contact-method">
-    <h2>📱 WhatsApp / Phone</h2>
-    <p>The fastest way to get a response. Click the button on our homepage or send a message to the number listed there to chat with us directly.</p>
+{% block content %}
+<div class="container my-5" style="max-width: 800px;">
+    <h1>Get in Touch</h1>
+    <p>Have questions about our one-time payment model? Ready to start your e-commerce journey at a heavily discounted
+        price? We're here to help.</p>
+
+    <div class="contact-method">
+        <h2>📱 WhatsApp / Phone</h2>
+        <p>The fastest way to get a response. Click the button on our homepage or send a message to the number listed
+            there to chat with us directly.</p>
+    </div>
+
+    <div class="contact-method">
+        <h2>📧 Email</h2>
+        <p>You can reach us at: <strong>support@dhanasutra.online</strong> (Please use this for non-urgent inquiries or
+            detailed questions).</p>
+    </div>
+
+    <div class="contact-method">
+        <h2>💬 Let's Discuss Your Project</h2>
+        <p>Tell us about your business and what kind of store you want. We'll get back to you with a plan and the exact
+            one-time price. No monthly games, just a great store.</p>
+    </div>
+
+    <p><em>We aim to respond to all inquiries within 24 hours on business days.</em></p>
 </div>
-
-<div class="contact-method">
-    <h2>📧 Email</h2>
-    <p>You can reach us at: <strong>support@dhanasutra.online</strong> (Please use this for non-urgent inquiries or detailed questions).</p>
-</div>
-
-<div class="contact-method">
-    <h2>💬 Let's Discuss Your Project</h2>
-    <p>Tell us about your business and what kind of store you want. We'll get back to you with a plan and the exact one-time price. No monthly games, just a great store.</p>
-</div>
-
-<p><em>We aim to respond to all inquiries within 24 hours on business days.</em></p>
-</body>
-</html>
+{% endblock %}
