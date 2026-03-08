@@ -9,4 +9,5 @@ urlpatterns = [
     path("privacy-policy/", views.privacy_policy_view, name="privacy_policy"),
     path("terms/", views.terms_view, name="terms"),
     path("refund-policy/", views.refund_policy_view, name="refund_policy"),
+    path("contact/", views.contact_view, name="contact"),
 ]

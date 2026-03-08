@@ -29,3 +29,7 @@ def terms_view(request):
 
 def refund_policy_view(request):
     return render(request, "front/refund-policy.html")
+
+
+def contact_view(request):
+    return render(request, "front/contact.html")
