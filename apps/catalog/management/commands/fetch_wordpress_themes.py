@@ -33,13 +33,23 @@ class Command(BaseCommand):
             default="commerce",
             help="Search query for WordPress themes (default: 'commerce')",
         )
+        parser.add_argument(
+            "--browse",
+            type=str,
+            choices=["popular", "new", "updated"],
+            help="Browse WordPress themes by category (popular, new, updated)",
+        )
 
     def handle(self, *args, **options):
         clear_existing = options["clear"]
         pages = options["pages"]
         search_query = options["query"]
+        browse = options["browse"]
 
-        self.stdout.write(self.style.SUCCESS(f"🚀 Starting WordPress theme fetch for query: {search_query}..."))
+        if browse:
+            self.stdout.write(self.style.SUCCESS(f"🚀 Starting WordPress theme fetch for browse: {browse}..."))
+        else:
+            self.stdout.write(self.style.SUCCESS(f"🚀 Starting WordPress theme fetch for query: {search_query}..."))
 
         # Clear existing WordPress themes if requested
         if clear_existing:
@@ -49,9 +59,13 @@ class Command(BaseCommand):
             )
 
         # Fetch themes from WordPress.org
-        self.stdout.write(f"📥 Fetching themes from WordPress.org for: {search_query}...")
+        if browse:
+            self.stdout.write(f"📥 Fetching {browse} themes from WordPress.org...")
+        else:
+            self.stdout.write(f"📥 Fetching themes from WordPress.org for: {search_query}...")
+            
         try:
-            themes = fetch_wordpress_themes(search_query=search_query, pages=pages)
+            themes = fetch_wordpress_themes(search_query=search_query, pages=pages, browse=browse)
             self.stdout.write(self.style.SUCCESS(f"✅ Fetched {len(themes)} themes"))
         except Exception as e:
             self.stdout.write(self.style.ERROR(f"❌ Error fetching themes: {e}"))

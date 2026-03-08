@@ -21,13 +21,14 @@ CATEGORY_KEYWORDS = {
 }
 
 
-def fetch_wordpress_themes(search_query='commerce', pages=5):
+def fetch_wordpress_themes(search_query='commerce', pages=5, browse=None):
     """
     Fetches WordPress themes from WordPress.org API.
     
     Args:
         search_query (str): Search term (default: 'commerce')
         pages (int): Number of pages to fetch (50 themes per page)
+        browse (str): Browse type (popular, new, updated)
     
     Returns:
         list: List of theme dictionaries with metadata
@@ -38,20 +39,25 @@ def fetch_wordpress_themes(search_query='commerce', pages=5):
     for page in range(1, pages + 1):
         try:
             import json
+            request_data = {
+                'page': page,
+                'per_page': 50,
+                'fields': {
+                    'description': True,
+                    'rating': True,
+                    'downloaded': True,
+                    'screenshot_url': True,
+                    'homepage': True,
+                }
+            }
+            if browse:
+                request_data['browse'] = browse
+            else:
+                request_data['search'] = search_query
+
             params = {
                 'action': 'query_themes',
-                'request': json.dumps({
-                    'search': search_query,
-                    'page': page,
-                    'per_page': 50,
-                    'fields': {
-                        'description': True,
-                        'rating': True,
-                        'downloaded': True,
-                        'screenshot_url': True,
-                        'homepage': True,
-                    }
-                })
+                'request': json.dumps(request_data)
             }
             
             response = requests.get(api_url, params=params, timeout=15)
@@ -61,7 +67,6 @@ def fetch_wordpress_themes(search_query='commerce', pages=5):
             page_themes = data.get('themes', [])
             
             if not page_themes:
-                logger.info(f"No themes found on page {page}")
                 break
             
             for theme_data in page_themes:
@@ -69,8 +74,7 @@ def fetch_wordpress_themes(search_query='commerce', pages=5):
                     theme = parse_api_theme(theme_data)
                     if theme:
                         themes.append(theme)
-                except Exception as e:
-                    logger.warning(f"Failed to parse theme: {e}")
+                except:
                     continue
             
             logger.info(f"Fetched {len(page_themes)} themes from page {page}")
