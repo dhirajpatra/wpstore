@@ -6,9 +6,16 @@ from apps.catalog.models import Category, Template
 from .models import Order, OrderDelivery
 from .forms import NewOrderForm
 import os
-from hostinger_api.models.domains_v1_availability_availability_request import (
-    DomainsV1AvailabilityAvailabilityRequest,
-)
+try:
+    from hostinger_api.models.domains_v1_availability_availability_request import (
+        DomainsV1AvailabilityAvailabilityRequest,
+    )
+    from hostinger_api import ApiClient, Configuration
+    from hostinger_api.api import DomainsAvailabilityApi
+
+    HOSTINGER_AVAILABLE = True
+except ImportError:
+    HOSTINGER_AVAILABLE = False
 
 
 @login_required
@@ -177,6 +184,9 @@ def new_order_step3_by_id_view(request, template_id):
 @login_required
 def check_domain_view(request):
     """AJAX view to check domain availability using Hostinger API."""
+    if not HOSTINGER_AVAILABLE:
+        return JsonResponse({"error": "Hostinger API not available", "icann": f"https://lookup.icann.org/en/lookup?name={request.GET.get('domain', '')}"}, status=500)
+
     domain = request.GET.get("domain", "").strip()
     if not domain:
         return JsonResponse({"error": "Domain is required"}, status=400)
