@@ -26,7 +26,7 @@ class RegisterForm(BootstrapMixin, UserCreationForm):
     class Meta:
         model = User
         fields = ('username', 'email', 'first_name', 'last_name',
-                  'phone', 'company_name', 'password1', 'password2')
+                  'phone', 'company_name')
 
     def save(self, commit=True):
         user = super().save(commit=False)
