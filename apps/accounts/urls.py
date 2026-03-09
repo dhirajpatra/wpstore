@@ -1,3 +1,5 @@
+import django.urls
+from django.urls import path
 from . import views
 from .debug_views import debug_register_view, debug_profile_view
 
