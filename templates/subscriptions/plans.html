@@ -1,40 +1,87 @@
 {% extends "base/base.html" %}
+{% load static %}
+
 {% block title %}Pricing — WPStore{% endblock %}
+
+{% block extra_css %}
+<link href="{% static 'front/css/style.css' %}" rel="stylesheet">
+<style>
+    .pricing-section {
+        background: transparent;
+        padding: 0;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="container py-5">
-    <h2 class="text-center fw-bold mb-2">Choose Your Plan</h2>
-    <p class="text-center text-muted mb-5">Pick what works for you. Upgrade or cancel anytime.</p>
+    <div class="text-center mb-5">
+        <h2 class="display-4 fw-bold mb-3">Choose your plan</h2>
+        <p class="lead text-muted">Pick what works for you. Upgrade or cancel anytime.</p>
+    </div>
+    
     <div class="row g-4 justify-content-center">
         {% for plan in plans %}
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm {% if plan.is_featured %}border-primary border-2{% endif %}">
-                {% if plan.is_featured %}
-                <div class="card-header bg-primary text-white text-center py-2 fw-bold">Most Popular</div>
+        <div class="col-md-4 mb-4">
+            <div class="pricing-card {% if plan.is_featured or plan.slug == 'business' %}featured{% endif %}">
+                {% if plan.is_featured or plan.slug == 'business' %}
+                <span class="featured-badge">Most Popular</span>
                 {% endif %}
-                <div class="card-body p-4">
-                    <h4 class="fw-bold">{{ plan.name }}</h4>
-                    <div class="my-3">
-                        <s class="text-muted">₹{{ plan.price|floatformat:0 }}</s><br>
-                        <span class="display-5 fw-bold text-primary">₹{{ plan.discounted_price|floatformat:0 }}</span>
-                        <span class="text-muted">/year</span>
-                    </div>
-                    <p class="text-muted">{{ plan.description }}</p>
-                    <ul class="list-unstyled mb-4">
-                        {% for feature in plan.features %}
-                        <li class="mb-2"><i class="fa fa-check-circle text-success me-2"></i>{{ feature }}</li>
-                        {% endfor %}
-                        <li class="mb-2"><i class="fa fa-check-circle text-success me-2"></i>Up to {{ plan.max_sites }}
-                            site(s)</li>
-                    </ul>
+                
+                <h3 class="fw-bold">{{ plan.name }}</h3>
+                
+                <div class="price">
+                    <s class="text-muted" style="font-size: 1.5rem;">Rs.{{ plan.price|floatformat:0 }}</s><br>
+                    Rs.{{ plan.discounted_price|floatformat:0 }}<span class="price-period">/month</span>
                 </div>
-                <div class="card-footer bg-transparent p-4 pt-0">
+
+                {% if plan.slug == 'starter' %}
+                <p class="text-muted mb-4">Everything you need to start selling</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Online store & blog</li>
+                    <li><i class="fas fa-check"></i> Free domain</li>
+                    <li><i class="fas fa-check"></i> Unlimited products</li>
+                    <li><i class="fas fa-check"></i> 24/7 support</li>
+                    <li><i class="fas fa-check"></i> Sales channels</li>
+                    <li><i class="fas fa-check"></i> Manual order creation</li>
+                    <li><i class="fas fa-check"></i> Abandoned cart recovery</li>
+                    <li><i class="fas fa-check"></i> Automated Social Networking Post</li>
+                </ul>
+                {% elif plan.slug == 'business' %}
+                <p class="text-muted mb-4">Level up your business</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> All Basic features</li>
+                    <li><i class="fas fa-check"></i> AI Chatbot</li>
+                    <li><i class="fas fa-check"></i> Professional reports</li>
+                    <li><i class="fas fa-check"></i> 2 staff accounts</li>
+                    <li><i class="fas fa-check"></i> Gift cards</li>
+                </ul>
+                {% elif plan.slug == 'enterprise' %}
+                <p class="text-muted mb-4">Scale your business to new heights</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> All GenAI Business features</li>
+                    <li><i class="fas fa-check"></i> AI Chatbot</li>
+                    <li><i class="fas fa-check"></i> Advanced reports</li>
+                    <li><i class="fas fa-check"></i> 15 staff accounts</li>
+                    <li><i class="fas fa-check"></i> Third-party shipping rates</li>
+                    <li><i class="fas fa-check"></i> Custom report builder</li>
+                </ul>
+                {% else %}
+                <p class="text-muted mb-4">{{ plan.description }}</p>
+                <ul class="features-list">
+                    {% for feature in plan.features %}
+                    <li><i class="fas fa-check"></i> {{ feature }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+
+                <div class="d-flex flex-column gap-2 mt-auto">
                     {% if user.is_authenticated %}
-                    <a href="{% url 'subscriptions:checkout' plan.slug %}"
-                        class="btn w-100 {% if plan.is_featured %}btn-primary{% else %}btn-outline-primary{% endif %}">
+                    <a href="{% url 'subscriptions:checkout' plan.slug %}" class="btn btn-primary">
                         Get {{ plan.name }}
                     </a>
                     {% else %}
-                    <a href="{% url 'accounts:register' %}" class="btn btn-outline-primary w-100">Get Started</a>
+                    <a href="{% url 'accounts:register' %}" class="btn btn-primary">Get Started</a>
                     {% endif %}
                 </div>
             </div>
