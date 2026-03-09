@@ -32,7 +32,7 @@
                 
                 <div class="price">
                     <s class="text-muted" style="font-size: 1.5rem;">Rs.{{ plan.price|floatformat:0 }}</s><br>
-                    Rs.{{ plan.discounted_price|floatformat:0 }}<span class="price-period">/month</span>
+                    Rs.{{ plan.discounted_price|floatformat:0 }}<span class="price-period">/yearly</span>
                 </div>
 
                 {% if plan.slug == 'starter' %}
