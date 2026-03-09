@@ -12,4 +12,16 @@ def debug_profile_view(request):
     try:
         return original_profile(request)
     except Exception as e:
-        return HttpResponse(f"Profile Error: {str(e)}<br><pre>{traceback.format_exc()}</pre>", status=500)
+        from django.conf import settings
+        import os
+        debug_info = f"""
+        Profile Error: {str(e)}
+        DEBUG: {settings.DEBUG}
+        ALLOWED_HOSTS: {settings.ALLOWED_HOSTS}
+        SECURE_SSL_REDIRECT: {getattr(settings, 'SECURE_SSL_REDIRECT', 'Not set')}
+        HTTP_X_FORWARDED_PROTO: {request.META.get('HTTP_X_FORWARDED_PROTO')}
+        
+        Traceback:
+        {traceback.format_exc()}
+        """
+        return HttpResponse(f"<pre>{debug_info}</pre>", status=500)
