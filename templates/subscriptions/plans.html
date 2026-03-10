@@ -35,36 +35,34 @@
                     Rs.{{ plan.discounted_price|floatformat:0 }}<span class="price-period">/yearly</span>
                 </div>
 
-                {% if plan.slug == 'starter' %}
-                <p class="text-muted mb-4">Everything you need to start selling</p>
+                <p class="text-muted mb-4">Everything you need to launch and start selling</p>
                 <ul class="features-list">
-                    <li><i class="fas fa-check"></i> Online store & blog</li>
-                    <li><i class="fas fa-check"></i> Free domain</li>
+                    <li><i class="fas fa-check"></i> WooCommerce store setup</li>
+                    <li><i class="fas fa-check"></i> Free domain & SSL</li>
                     <li><i class="fas fa-check"></i> Unlimited products</li>
-                    <li><i class="fas fa-check"></i> 24/7 support</li>
-                    <li><i class="fas fa-check"></i> Sales channels</li>
-                    <li><i class="fas fa-check"></i> Manual order creation</li>
+                    <li><i class="fas fa-check"></i> Razorpay / UPI / COD setup</li>
+                    <li><i class="fas fa-check"></i> Business email account</li>
+                    <li><i class="fas fa-check"></i> Mobile-responsive design</li>
                     <li><i class="fas fa-check"></i> Abandoned cart recovery</li>
                     <li><i class="fas fa-check"></i> Automated Social Networking Post</li>
                 </ul>
-                {% elif plan.slug == 'business' %}
-                <p class="text-muted mb-4">Level up your business</p>
+                <p class="text-muted mb-4">AI tools + expert support to grow faster</p>
                 <ul class="features-list">
-                    <li><i class="fas fa-check"></i> All Basic features</li>
-                    <li><i class="fas fa-check"></i> AI Chatbot</li>
-                    <li><i class="fas fa-check"></i> Professional reports</li>
+                    <li><i class="fas fa-check"></i> All Starter features</li>
+                    <li><i class="fas fa-check"></i> AI Chatbot for your store</li>
+                    <li><i class="fas fa-check"></i> AI-assisted product descriptions</li>
+                    <li><i class="fas fa-check"></i> Professional sales reports</li>
                     <li><i class="fas fa-check"></i> 2 staff accounts</li>
-                    <li><i class="fas fa-check"></i> Gift cards</li>
+                    <li><i class="fas fa-check"></i> Gift cards & coupon engine</li>
                 </ul>
-                {% elif plan.slug == 'enterprise' %}
-                <p class="text-muted mb-4">Scale your business to new heights</p>
+                <p class="text-muted mb-4">Full GenAI power for serious, scaling businesses</p>
                 <ul class="features-list">
-                    <li><i class="fas fa-check"></i> All GenAI Business features</li>
-                    <li><i class="fas fa-check"></i> AI Chatbot</li>
-                    <li><i class="fas fa-check"></i> Advanced reports</li>
+                    <li><i class="fas fa-check"></i> All Business features</li>
+                    <li><i class="fas fa-check"></i> Advanced GenAI automation</li>
+                    <li><i class="fas fa-check"></i> Custom report builder</li>
                     <li><i class="fas fa-check"></i> 15 staff accounts</li>
                     <li><i class="fas fa-check"></i> Third-party shipping rates</li>
-                    <li><i class="fas fa-check"></i> Custom report builder</li>
+                    <li><i class="fas fa-check"></i> Dedicated account manager</li>
                 </ul>
                 {% else %}
                 <p class="text-muted mb-4">{{ plan.description }}</p>
