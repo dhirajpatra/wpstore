@@ -1,4 +1,4 @@
-import google.generativeai as genai
+from google import genai
 from django.conf import settings
 from django.utils import timezone
 import os
@@ -10,8 +10,8 @@ class GeminiChatService:
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY not found in environment")
         
-        genai.configure(api_key=self.api_key)
-        self.model = genai.GenerativeModel('gemini-1.5-flash')
+        self.client = genai.Client(api_key=self.api_key)
+        self.model_name = 'gemini-1.5-flash'
         self.daily_limit = 5000
 
     def reset_usage_if_needed(self):
@@ -31,23 +31,33 @@ class GeminiChatService:
         if self.user.daily_token_usage >= self.daily_limit:
             return "Token limit reached for today. Please try again tomorrow.", 0
 
-        # Construct the chat session with history if any
-        chat_session = self.model.start_chat(history=history or [])
+        # Construct configuration for the chat
+        config = {'history': history or []}
         
-        # Estimate tokens (simplistic for now, we'll use count_tokens)
+        # Estimate tokens
         try:
-            prompt_tokens = self.model.count_tokens(message).total_tokens
+            response = self.client.models.count_tokens(
+                model=self.model_name,
+                contents=message
+            )
+            prompt_tokens = response.total_tokens
         except:
             prompt_tokens = len(message) // 4 # Fallback estimation
 
         if self.user.daily_token_usage + prompt_tokens > self.daily_limit:
             return f"This message exceeds your remaining token limit ({self.get_remaining_tokens()} tokens left).", 0
 
-        response = chat_session.send_message(message)
+        # Create chat session and send message
+        chat = self.client.chats.create(model=self.model_name, config=config)
+        response = chat.send_message(message)
         text_response = response.text
         
         try:
-            response_tokens = self.model.count_tokens(text_response).total_tokens
+            resp_tokens_count = self.client.models.count_tokens(
+                model=self.model_name,
+                contents=text_response
+            )
+            response_tokens = resp_tokens_count.total_tokens
         except:
             response_tokens = len(text_response) // 4
             

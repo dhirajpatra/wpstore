@@ -8,4 +8,4 @@ requests>=2.28
 firebase-admin>=6.0  # Firestore database backend
 psycopg2-binary>=2.9  # PostgreSQL (Cloud SQL)
 # AI and Services:
-google-generativeai>=0.3.0
+google-genai>=1.0.0
