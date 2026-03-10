@@ -130,7 +130,8 @@ def checkout_view(request, plan_slug, billing="yearly"):
 
 @login_required
 def my_subscription_view(request):
-    subscriptions = Subscription.objects.filter(user=request.user)
+    # Only show the latest subscription attempt/active subscription
+    subscriptions = Subscription.objects.filter(user=request.user).order_by("-created_at")[:1]
     return render(
         request,
         "subscriptions/my_subscription.html",

@@ -13,9 +13,15 @@
                     {% if sub.expires_at %}&bull; Expires {{ sub.expires_at|date:"d M Y" }}{% endif %}
                 </small>
             </div>
-            <span class="badge bg-{% if sub.status == 'active' %}success{% elif sub.status == 'pending' %}warning{% else %}secondary{% endif %} fs-6">
+            {% if sub.status == 'pending_payment' %}
+            <a href="{% url 'subscriptions:plans' %}" class="btn btn-warning btn-sm fw-bold">
+                {{ sub.get_status_display }} — Pay Now
+            </a>
+            {% else %}
+            <span class="badge bg-{% if sub.status == 'active' %}success{% else %}secondary{% endif %} fs-6">
                 {{ sub.get_status_display }}
             </span>
+            {% endif %}
         </div>
     </div>
     {% empty %}

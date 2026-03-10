@@ -21,7 +21,7 @@ CATEGORY_KEYWORDS = {
 }
 
 
-def fetch_wordpress_themes(search_query='commerce', pages=5, browse=None):
+def fetch_wordpress_themes(search_query='commerce', pages=5, browse=None, limit=None):
     """
     Fetches WordPress themes from WordPress.org API.
     
@@ -29,12 +29,17 @@ def fetch_wordpress_themes(search_query='commerce', pages=5, browse=None):
         search_query (str): Search term (default: 'commerce')
         pages (int): Number of pages to fetch (50 themes per page)
         browse (str): Browse type (popular, new, updated)
+        limit (int): Total number of themes to fetch (None for no limit)
     
     Returns:
         list: List of theme dictionaries with metadata
     """
     themes = []
     api_url = 'https://api.wordpress.org/themes/info/1.1/'
+    
+    # If limit is provided, adjust pages to fetch enough data
+    if limit:
+        pages = (limit // 50) + (1 if limit % 50 > 0 else 0)
     
     for page in range(1, pages + 1):
         try:
@@ -68,6 +73,11 @@ def fetch_wordpress_themes(search_query='commerce', pages=5, browse=None):
                     theme = parse_api_theme(theme_data)
                     if theme:
                         themes.append(theme)
+                        
+                        # Stop if limit reached
+                        if limit and len(themes) >= limit:
+                            logger.info(f"Reached limit of {limit} themes.")
+                            return themes
                 except:
                     continue
             

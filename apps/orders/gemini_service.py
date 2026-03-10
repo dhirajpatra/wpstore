@@ -31,16 +31,13 @@ class GeminiChatService:
         if self.user.daily_token_usage >= self.daily_limit:
             return "Token limit reached for today. Please try again tomorrow.", 0
 
-        # Construct configuration for the chat
-        config = {'history': history or []}
-        
         # Estimate tokens
         try:
-            response = self.client.models.count_tokens(
+            tokens_resp = self.client.models.count_tokens(
                 model=self.model_name,
                 contents=message
             )
-            prompt_tokens = response.total_tokens
+            prompt_tokens = tokens_resp.total_tokens
         except:
             prompt_tokens = len(message) // 4 # Fallback estimation
 
@@ -48,7 +45,8 @@ class GeminiChatService:
             return f"This message exceeds your remaining token limit ({self.get_remaining_tokens()} tokens left).", 0
 
         # Create chat session and send message
-        chat = self.client.chats.create(model=self.model_name, config=config)
+        # history should be passed directly to chats.create, not inside config
+        chat = self.client.chats.create(model=self.model_name, history=history or [])
         response = chat.send_message(message)
         text_response = response.text
         

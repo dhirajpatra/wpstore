@@ -35,13 +35,14 @@
   <div class="card-header bg-info text-white fw-bold py-3">📥 WordPress Theme Manager</div>
   <div class="card-body">
     <p class="text-muted mb-3">Fetch and update WordPress eCommerce themes from WordPress.org into your database.</p>
-    <form method="POST" action="{% url 'adminpanel:fetch_wordpress_themes' %}" style="display: inline;">
+    <form method="POST" action="{% url 'adminpanel:fetch_wordpress_themes' %}" style="display: inline;" 
+          onsubmit="return confirm('⚠️ Are you sure? This will delete all existing WordPress themes and fetch new ones from WordPress.org. This action cannot be undone.')">
       {% csrf_token %}
       <button type="submit" class="btn btn-info">
         <span>🚀 Fetch WordPress Themes</span>
       </button>
     </form>
-    <small class="d-block mt-2 text-muted">This will fetch up to 50 themes and categorize them automatically.</small>
+    <small class="d-block mt-2 text-muted">This will overwrite previous themes and fetch up to 10 themes per category automatically.</small>
   </div>
 </div>
 

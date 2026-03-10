@@ -39,17 +39,41 @@ class Command(BaseCommand):
             choices=["popular", "new", "updated"],
             help="Browse WordPress themes by category (popular, new, updated)",
         )
+        parser.add_argument(
+            "--limit",
+            type=int,
+            help="Total number of themes to fetch (defaults to categories * 10)",
+        )
 
     def handle(self, *args, **options):
         clear_existing = options["clear"]
         pages = options["pages"]
         search_query = options["query"]
         browse = options["browse"]
+        limit = options["limit"]
+
+        # Get or create categories
+        categories = Category.objects.filter(is_active=True)
+        if not categories.exists():
+            # Create standard categories if none exist (same logic as before)
+            categories_data = [
+                {"name": "Fashion", "slug": "fashion", "icon": "fas fa-shirt"},
+                {"name": "Electronics", "slug": "electronics", "icon": "fas fa-laptop"},
+                {"name": "Food", "slug": "food", "icon": "fas fa-utensils"},
+            ]
+            for cat_data in categories_data:
+                Category.objects.create(**cat_data)
+            categories = Category.objects.filter(is_active=True)
+
+        # Calculate limit if not provided
+        if limit is None:
+            limit = categories.count() * 10
+            self.stdout.write(f"ℹ️  No limit specified. Calculated limit: {limit} (Categories count: {categories.count()} * 10)")
 
         if browse:
-            self.stdout.write(self.style.SUCCESS(f"🚀 Starting WordPress theme fetch for browse: {browse}..."))
+            self.stdout.write(self.style.SUCCESS(f"🚀 Starting WordPress theme fetch for browse: {browse} (Limit: {limit})..."))
         else:
-            self.stdout.write(self.style.SUCCESS(f"🚀 Starting WordPress theme fetch for query: {search_query}..."))
+            self.stdout.write(self.style.SUCCESS(f"🚀 Starting WordPress theme fetch for query: {search_query} (Limit: {limit})..."))
 
         # Clear existing WordPress themes if requested
         if clear_existing:
@@ -65,7 +89,7 @@ class Command(BaseCommand):
             self.stdout.write(f"📥 Fetching themes from WordPress.org for: {search_query}...")
             
         try:
-            themes = fetch_wordpress_themes(search_query=search_query, pages=pages, browse=browse)
+            themes = fetch_wordpress_themes(search_query=search_query, pages=pages, browse=browse, limit=limit)
             self.stdout.write(self.style.SUCCESS(f"✅ Fetched {len(themes)} themes"))
         except Exception as e:
             self.stdout.write(self.style.ERROR(f"❌ Error fetching themes: {e}"))
@@ -75,23 +99,7 @@ class Command(BaseCommand):
             self.stdout.write(self.style.ERROR("❌ No themes fetched"))
             return
 
-        # Get or create categories
-        categories = Category.objects.filter(is_active=True)
-
-        if not categories.exists():
-            self.stdout.write(
-                self.style.WARNING(
-                    "⚠️  No categories found. Creating standard categories..."
-                )
-            )
-            categories_data = [
-                {"name": "Fashion", "slug": "fashion", "icon": "fa-shirt"},
-                {"name": "Electronics", "slug": "electronics", "icon": "fa-laptop"},
-                {"name": "Food", "slug": "food", "icon": "fa-utensils"},
-            ]
-            for cat_data in categories_data:
-                Category.objects.create(**cat_data)
-            categories = Category.objects.filter(is_active=True)
+        # We already fetched categories above
 
         # Process themes
         total_created = 0
@@ -100,7 +108,7 @@ class Command(BaseCommand):
         # Get general category as fallback
         general_category, _ = Category.objects.get_or_create(
             slug='general', 
-            defaults={'name': 'General & Others', 'icon': 'fa-shop', 'is_active': True}
+            defaults={'name': 'General & Others', 'icon': 'fa-solid fa-cart-arrow-down', 'is_active': True}
         )
 
         for theme_data in themes:

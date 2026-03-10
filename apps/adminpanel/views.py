@@ -159,8 +159,8 @@ def fetch_wordpress_themes_view(request):
             request, "🚀 Fetching WordPress themes... this may take a minute."
         )
 
-        # Run the management command
-        call_command("fetch_wordpress_themes", "--pages=5")
+        # Run the management command with --clear to overwrite previous themes
+        call_command("fetch_wordpress_themes", "--clear")
 
         # Count newly fetched themes
         wp_themes_count = Template.objects.filter(is_from_wordpress=True).count()
