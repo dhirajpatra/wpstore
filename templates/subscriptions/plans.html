@@ -35,6 +35,7 @@
                     Rs.{{ plan.discounted_price|floatformat:0 }}<span class="price-period">/yearly</span>
                 </div>
 
+                {% if plan.slug == 'starter' %}
                 <p class="text-muted mb-4">Everything you need to launch and start selling</p>
                 <ul class="features-list">
                     <li><i class="fas fa-check"></i> WooCommerce store setup</li>
@@ -46,6 +47,7 @@
                     <li><i class="fas fa-check"></i> Abandoned cart recovery</li>
                     <li><i class="fas fa-check"></i> Automated Social Networking Post</li>
                 </ul>
+                {% elif plan.slug == 'business' %}
                 <p class="text-muted mb-4">AI tools + expert support to grow faster</p>
                 <ul class="features-list">
                     <li><i class="fas fa-check"></i> All Starter features</li>
@@ -55,6 +57,7 @@
                     <li><i class="fas fa-check"></i> 2 staff accounts</li>
                     <li><i class="fas fa-check"></i> Gift cards & coupon engine</li>
                 </ul>
+                {% elif plan.slug == 'enterprise' %}
                 <p class="text-muted mb-4">Full GenAI power for serious, scaling businesses</p>
                 <ul class="features-list">
                     <li><i class="fas fa-check"></i> All Business features</li>
